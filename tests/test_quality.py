@@ -548,5 +548,25 @@ class KstDate(unittest.TestCase):
         self.assertLessEqual(kst_hour, 6, "지연(3~4시간)을 감안해 KST 06시 이전에 시작해야 9시 전에 결과가 옴")
 
 
+class WeeklyDuplicateGuard(unittest.TestCase):
+    """자동 실행이 겹쳐도 API 비용은 주 1회만."""
+
+    def history(self, date, total=10, engines=("Claude", "ChatGPT", "Gemini")):
+        return [{"date": date, "engine": e, "total": total} for e in engines]
+
+    def test_skips_when_all_projects_have_this_week(self):
+        h = self.history("2026-11-30")
+        self.assertTrue(ac.done_this_week([h, h], "2026-12-02"))
+
+    def test_runs_when_only_last_week(self):
+        self.assertFalse(ac.done_this_week([self.history("2026-11-23")], "2026-11-30"))
+
+    def test_runs_when_a_project_or_engine_is_missing(self):
+        full = self.history("2026-11-30")
+        self.assertFalse(ac.done_this_week([full, []], "2026-11-30"))
+        self.assertFalse(ac.done_this_week([self.history("2026-11-30", engines=("Claude",))], "2026-11-30"))
+        self.assertFalse(ac.done_this_week([self.history("2026-11-30", total=0)], "2026-11-30"))
+
+
 if __name__ == "__main__":
     unittest.main()

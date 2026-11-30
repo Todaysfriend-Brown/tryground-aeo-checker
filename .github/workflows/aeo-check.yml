@@ -14,6 +14,16 @@ on:
         required: false
         type: boolean
         default: false
+      skip_if_done:
+        description: '이번 주 결과가 이미 있으면 건너뛰기 (외부 스케줄러는 true로 호출 - 비용 중복 방지)'
+        required: false
+        type: boolean
+        default: false
+
+# 외부 스케줄러와 GitHub 예약이 겹쳐도 동시에 돌지 않게 줄 세운다 (뒤에 온 실행은 앞 실행의 결과를 보고 건너뜀)
+concurrency:
+  group: aeo-check
+  cancel-in-progress: false
 
 jobs:
   check-aeo:
@@ -21,21 +31,35 @@ jobs:
     steps:
       - name: 저장소 체크아웃
         uses: actions/checkout@v4
+        with:
+          ref: main   # 대기했다가 시작해도 직전 실행이 커밋한 결과를 볼 수 있도록 항상 최신 main
 
       - name: Python 설치
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      # 자동 실행(GitHub 예약, 외부 스케줄러)만 확인한다. 직접 누른 Run workflow는 항상 실행.
+      - name: 이번 주 결과가 이미 있는지 확인
+        id: guard
+        if: ${{ github.event_name == 'schedule' || inputs.skip_if_done }}
+        run: |
+          if python aeo_checker.py --done-this-week; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 패키지 설치
+        if: ${{ steps.guard.outputs.skip != 'true' }}
         # google-genai는 마지막으로 정상 동작한 2.x대로 고정 (3.0.0에서 기본 API 버전이 바뀌어 11/9 실행이 깨졌음).
         # 올릴 때는 새 버전으로 한 번 직접 돌려보고 올린다.
         run: pip install openai "google-genai>=2.34,<3" anthropic
 
       - name: 자동 검증 테스트 (API 호출 없음 - 로직이 깨졌으면 비용을 쓰기 전에 여기서 중단)
+        if: ${{ steps.guard.outputs.skip != 'true' }}
         run: python -m unittest discover -s tests -p "test_quality.py" -v
 
       - name: AEO 체크 실행
+        if: ${{ steps.guard.outputs.skip != 'true' }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -48,7 +72,7 @@ jobs:
           fi
 
       - name: 결과 커밋 & 푸시
-        if: ${{ !cancelled() }}   # 위 단계가 '통계 제외'로 실패(exit 1)해도 이미 저장된 결과는 커밋
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' }}   # 위 단계가 '통계 제외'로 실패(exit 1)해도 이미 저장된 결과는 커밋
         run: |
           git config --global user.name "AEO Bot"
           git config --global user.email "aeo-bot@tryground.co.kr"
@@ -57,7 +81,7 @@ jobs:
           git push
 
       - name: Slack 알림 전송
-        if: ${{ !cancelled() }}   # 위 단계들이 실패해도 결과를 알 수 있도록 항상 시도
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' }}   # 위 단계들이 실패해도 결과를 알 수 있도록 항상 시도
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |

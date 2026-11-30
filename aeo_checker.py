@@ -1261,6 +1261,17 @@ def run_project(key: str, rebuild_only: bool, date: str) -> dict:
     return {"warnings": warnings, "problems": problems}
 
 
+def done_this_week(histories: list, today: str) -> bool:
+    """모든 프로젝트에 이번 주(월요일~, KST) 세 엔진의 유효 결과가 있으면 True. 자동 실행의 중복 비용 방지용."""
+    day = datetime.strptime(today, "%Y-%m-%d")
+    monday = (day - timedelta(days=day.weekday())).strftime("%Y-%m-%d")
+    engines = {"Claude", "ChatGPT", "Gemini"}
+    return bool(histories) and all(
+        engines <= {e["engine"] for e in h if e["date"] >= monday and e.get("total", 0) > 0}
+        for h in histories
+    )
+
+
 def main():
     """기본: PROJECTS 전체를 순서대로 실행. `--project=spaceup` 또는 `--project=tryground,spaceup`으로 골라서 실행할 수 있다."""
     rebuild_only = "--rebuild-only" in sys.argv
@@ -1383,6 +1394,11 @@ def print_slack_payload() -> None:
 
 
 if __name__ == "__main__":
+    if "--done-this-week" in sys.argv:   # 종료 코드 0 = 이미 있음, 1 = 실행 필요
+        paths = [Path(p["output_dir"]) / "history.json" for p in PROJECTS.values()]
+        done = done_this_week([json.loads(h.read_text(encoding="utf-8")) if h.exists() else [] for h in paths], today_kst())
+        print("이번 주 결과가 이미 있어 건너뜁니다." if done else "이번 주 결과가 없어 실행합니다.")
+        sys.exit(0 if done else 1)
     if "--slack-payload" in sys.argv:
         print_slack_payload()
     else:
