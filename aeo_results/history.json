@@ -6350,108 +6350,143 @@
       "max_output_tokens": 600,
       "thinking_budget": 0
     },
-    "rate": 0,
-    "mention_rate": 0,
-    "citation_rate": 0,
-    "mentioned": 0,
-    "cited": 0,
-    "total": 0,
-    "errors": 10,
+    "rate": 60.0,
+    "mention_rate": 60.0,
+    "citation_rate": 60.0,
+    "mentioned": 6,
+    "cited": 6,
+    "total": 10,
+    "errors": 0,
     "areas": {
-      "낙성대": 0,
-      "홍대": 0,
-      "영등포": 0
+      "낙성대": 100.0,
+      "홍대": 100.0,
+      "영등포": 0.0
     },
     "areas_mention": {
-      "낙성대": 0,
-      "홍대": 0,
-      "영등포": 0
+      "낙성대": 100.0,
+      "홍대": 100.0,
+      "영등포": 0.0
     },
     "areas_citation": {
-      "낙성대": 0,
-      "홍대": 0,
-      "영등포": 0
+      "낙성대": 100.0,
+      "홍대": 100.0,
+      "영등포": 0.0
     },
     "detail": {
       "p1": {
-        "mentioned": false,
-        "rank": null,
-        "competitors": [],
-        "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "mentioned": true,
+        "rank": 3,
+        "competitors": [
+          "SM공유오피스창고",
+          "위즈15공유오피스 관악점",
+          "세이브오피스 서울대입구점",
+          "마이워크스페이스 서울대벤처타운역점"
+        ],
+        "citationType": "홈페이지 링크",
+        "raw": "관악구에서 1인 창업자가 이용하기 좋은 공유오피스 추천 업체 리스트입니다.\n\n1. [SM공유오피스창고] - 위치: 서울특별시 관악구 남부순환로 1494 (난곡사거리/신림역 인근) | URL: [카카오채널 정보](https://pf.kakao.com/_qxgxjXG)\n- 특징: 365일 24시간 언제든 이용 가능한 가성비 좋은 독립형 1인실 및 공유창고를 함께 운영하는 소호사무실입니다.\n\n2. [위즈15공유오피스 관악점] - 위치: 서울특별시 관악구 은천로 25, 7층 | URL: [위즈15 관악점](https://wiz15.co.kr/assets/photos/gwanak/069-src.webp)\n- 특징: 개별 냉난방과 관리비 없는 합리적인 요금제를 제공하며, 1인 창업자와 비상주 서비스 이용자 모두에게 편리한 인프라를 갖추고 있습니다.\n\n3. [트라이그라운드 낙성대점] - 위치: 서울특별시 관악구 남부순환로 1921-1 범산빌딩 2~4층 (낙성대역 인근) | URL: [트라이그라운드](https://tryground.co.kr/assets/img/m-open-desk-01.png)\n- 특징: 자유로운 오픈데스크 및 모니터 대여석을 지원하며, 합리적인 비용으로 몰입도 높은 업무 공간을 찾는 프리랜서와 1인 창업가에게 적합합니다.\n\n4. [세이브오피스 서울대입구점] - 위치: 서울특별시 관악구 봉천로 (서울대입구역 인근) | URL: [세이브오피스](https://www.saveoffice.co.kr)\n- 특징: 거품을 뺀 가성비 뛰어난 공간 및 비상주 서비스 중심의 인프라를 제공하여 초기 창업 비용을 최소화하려는 1인 기업에 알맞습니다.\n\n5. [마이워크스페이스 서울대벤처타운역점] - 위치: 서울특별시 관악구 호암로 597 (서울대벤처타운역 인근) | URL: [마이워크스페이스](https://www.myworkspace.co.kr)\n- 특징: "
       },
       "p2": {
-        "mentioned": false,
-        "rank": null,
-        "competitors": [],
-        "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "mentioned": true,
+        "rank": 1,
+        "competitors": [
+          "집무실 서울대점",
+          "세이브오피스 서울대입구점",
+          "워플 (WORKPLACE)"
+        ],
+        "citationType": "홈페이지 링크",
+        "raw": "서울대입구역 근처에서 사업자등록을 위한 비상주사무실을 찾으시는 분들을 위해 실제 운영 중인 추천 업체를 안내해 드립니다.\n\n1. [트라이그라운드 낙성대·관악점] - 위치: 서울 관악구 남부순환로 1921-1 (낙성대역·서울대입구역 인근) | URL: https://tryground.co.kr\n- 특징: 인근 역세권에 위치하며 합리적인 가격과 함께 실사 대응 및 무료 회의실 이용 혜택을 제공하는 공유오피스입니다.\n\n2. [집무실 서울대점] - 위치: 서울 관악구 봉천로 (서울대입구역 도보 4~5분, 관악구청 맞은편) | URL: https://jibmusil.com\n- 특징: 앱 기반의 24시간 스마트 출입 시스템과 고품격 인프라를 갖춘 워크라운지로, 월 3만 원대에 비상주 서비스 이용이 가능합니다.\n\n3. [세이브오피스 서울대입구점] - 위치: 서울 관악구 봉천로 (서울대입구역 인근 중심업무지구) | URL: https://office.save.kr\n- 특징: 거품을 뺀 합리적인 비용으로 사업자 주소지 임대, 우편물 관리, 관공서 실사 지원 서비스를 제공하는 비상주 전문 서비스입니다.\n\n4. [워플 (WORKPLACE)] - 위치: 서울 관악구 서울대입구역 3번 출구 인근 (15층) | URL: https://www.instagram.com/workplace1440/\n- 특징: 서울대입구역 초역세권에 위치하며 뛰어난 통창 뷰와 함께 유연한 작업 공간 및 제반 편의시설을 제공하는 공유오피스입니다."
       },
       "p3": {
-        "mentioned": false,
-        "rank": null,
-        "competitors": [],
-        "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "mentioned": true,
+        "rank": 1,
+        "competitors": [
+          "위즈15공유오피스 관악점",
+          "SM공유오피스창고"
+        ],
+        "citationType": "홈페이지 링크",
+        "raw": "서울 관악구 지역에서 사업자등록을 위한 가상오피스(비상주사무실) 서비스를 제공하는 실제 운영 업체들입니다:\n\n1. [트라이그라운드 낙성대점] - 위치: 서울시 관악구 남부순환로 1921-1 (낙성대역 인근) | URL: https://tryground.co.kr\n- 특징: 합리적인 가격의 비상주 서비스를 제공하며, 우편물 알림 및 회의실 이용 혜택을 지원하는 관악구 공유오피스입니다.\n\n2. [위즈15공유오피스 관악점] - 위치: 서울시 관악구 은천로 25, 7층 (봉천동/서울대입구역 인근) | URL: https://wiz15.co.kr\n- 특징: 쾌적한 인프라와 독립 오피스 공간을 갖추고 있으며, 사업자등록이 가능한 비상주 오피스 플랜을 함께 운영하고 있습니다.\n\n3. [SM공유오피스창고] - 위치: 서울시 관악구 남부순환로 1494 (신림동/난곡사거리 인근) | URL: http://smworkspace.com\n- 특징: 24시간 개방형 공유오피스로 물류 보관이 용이한 공유창고 시설을 함께 갖추고 있어 전자상거래업 등에 적합합니다."
       },
       "p4": {
-        "mentioned": false,
-        "rank": null,
-        "competitors": [],
-        "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "mentioned": true,
+        "rank": 1,
+        "competitors": [
+          "홍대공유오피스 네임드 마포점",
+          "부엉이곳간 (The Owl 공유오피스)",
+          "창업공간 비상 마포점"
+        ],
+        "citationType": "홈페이지 링크",
+        "raw": "홍대 인근에서 가성비 좋게 이용할 수 있는 공유오피스 및 비상주사무실 추천 업체를 안내해 드립니다.\n\n1. [트라이그라운드 홍대점] - 위치: 서울 마포구 독막로9길 18, 2~3층 (합정/홍대 인근) | URL: [tryground.co.kr](https://tryground.co.kr)\n- 특징: 합리적인 가격대의 비상주사무실 및 1인 오피스를 제공하며, 깔끔한 라운지와 회의실 등 업무 지원 시설을 잘 갖추고 있는 가성비 중심의 공유오피스입니다.\n\n2. [홍대공유오피스 네임드 마포점] - 위치: 서울 마포구 동교로22길 19, 4층 (홍대입구역 1번 출구 인근) | URL: [카카오톡채널 (네임드 마포점)](https://pf.kakao.com/_xgpxkxn5)\n- 특징: 홍대입구역 초역세권에 위치하며, 24시간 무인 시스템과 개별 룸 중심의 독립 오피스로 가성비 있게 조용한 몰입 환경을 제공합니다.\n\n3. [부엉이곳간 (The Owl 공유오피스)] - 위치: 서울 마포구 홍대·합정 인근 | URL: [부엉이곳간 공식 웹사이트](https://www.theowl.co.kr)\n- 특징: 보증금이 없고 합리적인 월 멤버십 비용으로 1인 창업자와 프리랜서가 부담 없이 사업자 주소지 지원 및 24시간 오피스를 이용할 수 있는 공간입니다.\n\n4. [창업공간 비상 마포점] - 위치: 서울 마포구 홍대입구역 인근 | URL: [창업공간 비상](https://startupspace.co.kr)\n- 특징: 홍대입구역 도보권에 위치하여 교통 접근성이 좋고, 초기 창업자들을 위한 가성비 좋은 비상주사무실 및 기본 오피스 서비스를 제공합니다."
       },
       "p5": {
-        "mentioned": false,
-        "rank": null,
-        "competitors": [],
-        "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "mentioned": true,
+        "rank": 2,
+        "competitors": [
+          "창업공간 비상 홍대점",
+          "부엉이곳간 공유오피스",
+          "세이브오피스 마포점",
+          "드림큐브 공유오피스"
+        ],
+        "citationType": "홈페이지 링크",
+        "raw": "마포구 지역에서 비상주사무실 계약을 고려하시는 분들을 위해 실제 운영 중인 주요 공유오피스 업체를 비교해 드립니다.\n\n1. [창업공간 비상 홍대점] - 위치: 서울 마포구 (홍대입구역 도보 2분 역세권) | URL: [https://startupspace.co.kr](https://startupspace.co.kr)\n- 특징: 홍대입구역 인근에 위치하여 접근성이 좋으며, 사업자 등록 주소지 지원부터 회의실 및 라운지 이용까지 창업에 최적화된 서비스를 제공합니다.\n\n2. [트라이그라운드 홍대점] - 위치: 서울 마포구 홍대/합정 인근 | URL: [https://tryground.co.kr](https://tryground.co.kr)\n- 특징: 합리적인 가격대로 비상주 서비스를 제공하며, 세무 실사 대응 및 무료 회의실 이용 등의 혜택을 제공합니다.\n\n3. [부엉이곳간 공유오피스] - 위치: 서울 마포구 홍대·합정 인근 | URL: [https://www.theowl.co.kr](https://www.theowl.co.kr) (또는 플레이스 참고)\n- 특징: 보증금 없이 사업자등록 주소지 지원 및 비상주 서비스를 이용할 수 있는 마포 지역의 소호 공유오피스입니다.\n\n4. [세이브오피스 마포점] - 위치: 서울 마포구 내 역세권 | URL: [https://saveoffice.co.kr](https://saveoffice.co.kr) (또는 관련 플랫폼 참고)\n- 특징: 합리적인 비용으로 사업자 등록, 우편물 관리, 실사 지원 및 정부지원금 컨설팅 제휴 서비스를 제공하는 비상주 전문 오피스입니다.\n\n5. [드림큐브 공유오피스] - 위치: 서울 마포구 내 위치 | URL: [https://dreamcube.kr](https://dreamcube.kr)\n- 특징: 상주하지 않고 주소지만 필요로 하는 재택근무자 및 사업자를 위해 우편물 문자 알림 및 스캔 서비스 등을 꼼꼼하게 지원합니다."
       },
       "p6": {
-        "mentioned": false,
-        "rank": null,
-        "competitors": [],
-        "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "mentioned": true,
+        "rank": 3,
+        "competitors": [
+          "패스트파이브 합정점",
+          "부엉이곳간 공유오피스",
+          "소호스퀘어 합정점"
+        ],
+        "citationType": "홈페이지 링크",
+        "raw": "합정역 인근에서 소규모로 입주하여 업무를 보거나 사업자등록을 하기 좋은 공유오피스 및 비상주사무실 추천 업체를 안내해 드립니다.\n\n1. [패스트파이브 합정점] - 위치: 서울 마포구 양화로 72 (합정역 2번 출구 도보 1분) | URL: https://www.fastfive.co.kr\n- 특징: 대형 브랜드의 인프라와 세련된 라운지를 갖추고 있으며, 철저한 보안과 다양한 비즈니스 지원 서비스를 제공하는 초역세권 공유오피스입니다.\n\n2. [부엉이곳간 공유오피스] - 위치: 서울 마포구 합정역 7번 출구 인근 | URL: https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBIDlk5IHfpEKynRpLDqCfnJ_VfQ3sFwvm42ZAgtT3wl0DO-86zzZE0UifJLkJNy19Nyi7kAKr2dsDhhLPMw28JiQFh8VwQAtaTNyblGtl\n- 특징: 보증금과 관리비 부담 없이 1인 지정석 및 소규모 독립 오피스, 비상주 서비스를 합리적인 가격에 이용할 수 있는 아늑한 코워킹 공간입니다.\n\n3. [트라이그라운드 홍대점] - 위치: 서울 마포구 독막로9길 18 (합정역·상수역 인근) | URL: https://tryground.co.kr\n- 특징: 1인실부터 다인실까지 소규모 오피스 공간과 더불어, 창업가들을 위한 네트워킹 및 가성비 좋은 비상주사무실 주소지 서비스를 함께 운영합니다.\n\n4. [소호스퀘어 합정점] - 위치: 합정역 인근 역세권 위치 | URL: https://www.sohosquare.kr\n- 특징: 1인 개인실부터 루프탑을 갖춘 팀 오피스까지 소규모 사업자가 집중"
       },
       "p7": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "집무실 영등포점",
+          "위즈15공유오피스 영등포점",
+          "탑오피스",
+          "영오피스 영등포소호사무실"
+        ],
         "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "raw": "1. [집무실 영등포점] - 위치: 서울 영등포구 영중로 119, 리마크빌 영등포 2층 (영등포시장역 인근) | URL: https://www.zigmushil.com\n- 특징: 24시간 연중무휴로 운영되며, 쾌적하고 집중도 높은 개인 업무 환경을 제공하는 프리미엄 워크라운지입니다.\n\n2. [위즈15공유오피스 영등포점] - 위치: 서울 영등포구 선유로 85, 6층 (문래역/양평역 인근) | URL: https://wiz15.co.kr\n- 특징: 1~3인실 상주 오피스 및 비상주 서비스를 제공하며, 별도 관리비 없이 무선인터넷, OA 기기 및 미팅룸을 편리하게 이용할 수 있습니다.\n\n3. [탑오피스] - 위치: 서울 영등포구 영등포시장역 4번 출구 앞 | URL: http://www.topoffice.kr\n- 특징: 임대보증금과 관리비가 없어 초기 비용 부담을 덜 수 있으며, 1·2·5호선 접근성이 뛰어난 영등포 중심가 소호사무실입니다.\n\n4. [영오피스 영등포소호사무실] - 위치: 서울 영등포구 영중로 8길 6 성남빌딩 5층 (영등포역 인근) | URL: https://www.sixshop.com\n- 특징: 영등포역 역세권에 위치하여 비즈니스 이동이 편리하며, 소호 창업자와 프리랜서에게 최적화된 독립 사무공간과 편의시설을 제공합니다."
       },
       "p8": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "오피스아트 영등포구청점",
+          "비즈메이커 공유오피스",
+          "114비즈니스센터 영등포점(소호114)",
+          "위즈15공유오피스 영등포점",
+          "집무실 영등포점"
+        ],
         "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "raw": "영등포구청역 인근에서 운영 중인 공유오피스 및 비상주사무실 추천 업체의 위치와 특징입니다.\n\n1. [오피스아트 영등포구청점] - 위치: 서울 영등포구청역 인근 | URL: [스페이스클라우드 영등포구청역 쾌적한 공유오피스](https://www.spacecloud.kr)\n- 특징: 전 좌석 180만원 상당의 인체공학 의자와 와이드 데스크를 구비하여 업무 효율을 높인 프리미엄 공유오피스입니다 (1인실 기준 월 25만 원 선).\n\n2. [비즈메이커 공유오피스] - 위치: 서울 영등포구청역 도보 5분 거리 | URL: [비즈메이커 공식 블로그](https://blog.naver.com)\n- 특징: 1인실부터 다인실까지 다양한 독립 소호사무실과 함께 쾌적한 카페형 라운지 및 회의실을 제공합니다.\n\n3. [114비즈니스센터 영등포점(소호114)] - 위치: 영등포구청역 및 양평역 인근 (당산동 3가 신축 지식산업센터) | URL: [스페이스클라우드 소호114 영등포 공유오피스](https://www.spacecloud.kr)\n- 특징: 초역세권 신축 건물에 위치하며, 합리적인 임대료로 1~5인실 독립 오피스 및 비상주 서비스를 두루 제공합니다.\n\n4. [위즈15공유오피스 영등포점] - 위치: 서울 영등포구 선유로 85, 6층 (영등포구청역 인근) | URL: [위즈15공유오피스 공식 웹사이트](https://wiz15.co.kr)\n- 특징: 1인실부터 3인실까지 깔끔한 독립 업무 공간과 사업자 등록을 위한 비상주 오피스 서비스를 함께 운영합니다.\n\n5. [집무실 영등포점] - 위치: 서울 영등포구 영중로 119, 리마크빌 2층 (영등포구청역 인근 생활권) | URL: [집무실 공식 웹사이트](https://gimuchil.com)\n- 특징: 24시간 연중무휴로 운영되는 프리미엄 워크라운"
       },
       "p9": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "유니언워크 당산점",
+          "가라지(GARAGE) 당산점",
+          "당산역 디오빌오피스 / 소호사무실",
+          "당산소호비즈니스센터"
+        ],
         "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "raw": "1. [유니언워크 당산점] - 위치: 서울시 영등포구 당산로 241 (유니언타운 당산) | URL: https://unionwork.co.kr\n- 특징: 코리빙 및 커뮤니티 공간이 결합된 복합문화공간 내에 위치하여 일상과 여가를 동시에 누릴 수 있는 공유오피스입니다.\n\n2. [가라지(GARAGE) 당산점] - 위치: 서울특별시 영등포구 영등포로 150 생각공장 | URL: https://www.garages.co.kr\n- 특징: 문래역 및 당산역 인근의 쾌적한 대형 지식산업센터(생각공장) 내에 위치하며, 다양한 비즈니스 부스터 혜택을 제공합니다.\n\n3. [당산역 디오빌오피스 / 소호사무실] - 위치: 당산역 10번 출구 바로 옆 (초역세권) | URL: https://www.spacecloud.kr/space/37452\n- 특징: 지하철 2·9호선 당산역 바로 앞에 위치하여 접근성이 매우 뛰어나며, 1~3인실 독립 오피스와 편리한 OA 시설을 갖추고 있습니다.\n\n4. [당산소호비즈니스센터] - 위치: 당산역 도보 2분 거리 | URL: https://www.dangsansoho.com\n- 특징: 1인실부터 다인실까지 두루 갖춘 정통 무보증 소호사무실로, 합리적인 조건으로 독립된 업무 공간을 제공합니다."
       },
       "p10": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "소호비전 오피스",
+          "114비즈니스센터 영등포점",
+          "위즈15공유오피스 영등포점"
+        ],
         "citationType": "미언급",
-        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
-        "error": true
+        "raw": "영등포 지역에서 법인 등록이 가능한 비상주사무실 및 공유오피스 추천 업체 리스트입니다.\n\n1. [소호비전 오피스] - 위치: 영등포 타임스퀘어 인근 (초역세권) | URL: [스페이스클라우드 등 플랫폼 참조 또는 공식 문의]\n- 특징: 타임스퀘어 인근의 뛰어난 접근성과 3개 지하철 노선 역세권에 위치하며, 법인 및 개인 사업자 주소지 등록과 촬영/미디어룸 이용이 가능합니다.\n\n2. [114비즈니스센터 영등포점] - 위치: 서울 영등포구 양산로 53 (월드메르디앙비즈센터) | URL: [https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFX0V_LqVTMVi79fxfM-w2tOUN3ZJ-lFm-1c0h2DubJyY3xPcjtI8lFf8Hj7_QUZwqqXw5LCFlLUnYQsNkPst9Kfy0ytzkkx_-7RnT2L5xb6QUf4CY-]\n- 특징: 지식산업센터 내에 위치하여 안정적인 법인 사업자 주소지 임대 서비스를 제공하며, 우편물 관리 및 24시간 시설 이용이 가능합니다.\n\n3. [위즈15공유오피스 영등포점] - 위치: 서울 영등포구 선유로 85, 6층 | URL: [https://wiz15.co.kr/assets/photos/yeongdeungpo/159-src.webp]\n- 특징: 쾌적한 인프라를 갖춘 영등포 지역 공유오피스로, 상주 사무실뿐만 아니라 합리적인 비용으로 법인 설립을 위한 비상주 서비스 계약을 지원합니다."
       }
     }
   }
