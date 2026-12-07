@@ -14,6 +14,11 @@ on:
         required: false
         type: boolean
         default: false
+      engines:
+        description: '일부 엔진만 실행 (예: Gemini 또는 Claude,ChatGPT). 비우면 전부 실행'
+        required: false
+        type: string
+        default: ''
       skip_if_done:
         description: '이번 주 결과가 이미 있으면 건너뛰기 (외부 스케줄러는 true로 호출 - 비용 중복 방지)'
         required: false
@@ -64,11 +69,12 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ENGINES: ${{ inputs.engines }}
         run: |
           if [ "${{ inputs.rebuild_only }}" = "true" ]; then
             python aeo_checker.py --rebuild-only
           else
-            python aeo_checker.py
+            python aeo_checker.py ${ENGINES:+--engine="$ENGINES"}
           fi
 
       - name: 결과 커밋 & 푸시

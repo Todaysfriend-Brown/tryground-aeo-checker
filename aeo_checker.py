@@ -1158,7 +1158,24 @@ def generate_matrix_page(history: list, max_dates: int = 12) -> str:
 </html>"""
 
 
-def run_project(key: str, rebuild_only: bool, date: str) -> dict:
+ENGINE_NAMES = ("Claude", "ChatGPT", "Gemini")
+
+
+def parse_engine_filter(argv: list):
+    """`--engine=Gemini` 또는 `--engine=Claude,ChatGPT` → 선택한 엔진 목록. 지정이 없으면 None(전부). 모르는 이름이면 종료."""
+    picked = [a.split("=", 1)[1] for a in argv if a.startswith("--engine=")]
+    if not picked:
+        return None
+    names = [n.strip() for n in picked[0].split(",") if n.strip()]
+    lookup = {n.lower(): n for n in ENGINE_NAMES}
+    unknown = [n for n in names if n.lower() not in lookup]
+    if unknown or not names:
+        print(f"❌ 알 수 없는 엔진: {unknown or picked[0]} (가능: {list(ENGINE_NAMES)})")
+        sys.exit(2)
+    return [lookup[n.lower()] for n in names]
+
+
+def run_project(key: str, rebuild_only: bool, date: str, only_engines=None) -> dict:
     """프로젝트 하나를 처음부터 끝까지 처리한다 (API 호출 → history 저장 → 무결성 검사 → 페이지 생성).
     sys.exit하지 않고 경고/문제 목록을 돌려주며, 종료 코드·Slack 요약은 main()이 프로젝트 전체를 모아서 정한다."""
     load_project(key)
@@ -1177,6 +1194,8 @@ def run_project(key: str, rebuild_only: bool, date: str) -> dict:
     else:
         engines_to_run = []
         for key, engine_name in [("anthropic", "Claude"), ("openai", "ChatGPT"), ("gemini", "Gemini")]:
+            if only_engines and engine_name not in only_engines:
+                continue   # --engine 으로 고르지 않은 엔진은 호출도, 키 경고도 없이 건너뜀 (기존 기록은 그대로 유지)
             val = API_KEYS.get(key, "")
             if val:
                 engines_to_run.append(engine_name)
@@ -1282,10 +1301,13 @@ def main():
         print(f"❌ 알 수 없는 프로젝트: {unknown} (가능: {list(PROJECTS)})")
         sys.exit(2)
 
+    only_engines = parse_engine_filter(sys.argv)
+    if only_engines:
+        print(f"🎯 선택한 엔진만 실행: {', '.join(only_engines)}")
     date = today_kst()
     started_as = PROJECT_KEY
     try:
-        results = {k: run_project(k, rebuild_only, date) for k in keys}
+        results = {k: run_project(k, rebuild_only, date, only_engines) for k in keys}
     finally:
         load_project(started_as)   # run_project가 바꾼 활성 프로젝트를 원래대로 — 호출한 쪽(테스트 등)에 상태가 새지 않게
 

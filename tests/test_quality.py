@@ -568,5 +568,25 @@ class WeeklyDuplicateGuard(unittest.TestCase):
         self.assertFalse(ac.done_this_week([self.history("2026-11-30", total=0)], "2026-11-30"))
 
 
+class EngineFilter(unittest.TestCase):
+    def test_no_flag_means_all(self):
+        self.assertIsNone(ac.parse_engine_filter(["aeo_checker.py"]))
+
+    def test_picks_and_normalizes_names(self):
+        self.assertEqual(ac.parse_engine_filter(["x", "--engine=gemini"]), ["Gemini"])
+        self.assertEqual(ac.parse_engine_filter(["x", "--engine=Claude, chatgpt"]), ["Claude", "ChatGPT"])
+
+    def test_unknown_engine_exits(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
+            ac.parse_engine_filter(["x", "--engine=Bard"])
+
+    def test_only_selected_engine_is_called(self):
+        calls = []
+        ok = {"1": {"mentioned": True, "rank": 1, "competitors": [], "citationType": "텍스트만 언급", "raw": "x" * 200}}
+        with mock.patch.object(ac, "run_engine", lambda e: calls.append(e) or ok),              mock.patch.dict(ac.API_KEYS, {"gemini": "k", "openai": "k", "anthropic": "k"}),              mock.patch.object(ac, "calc_stats", lambda r: {"mention_rate": 100, "citation_rate": 0, "mentioned": 1, "cited": 0, "total": 1, "errors": 0, "areas": {}}),              mock.patch.object(ac, "validate_history", lambda h: []),              mock.patch.object(ac, "generate_dashboard", lambda h: ""),              mock.patch.object(ac, "generate_report_page", lambda d, e: ""),              mock.patch.object(ac, "generate_matrix_page", lambda h: ""),              mock.patch.object(Path, "write_text", lambda *a, **k: 0),              mock.patch.object(Path, "mkdir", lambda *a, **k: None),              contextlib.redirect_stdout(io.StringIO()):
+            ac.run_project("tryground", False, "2026-12-07", ["Gemini"])
+        self.assertEqual(calls, ["Gemini"])
+
+
 if __name__ == "__main__":
     unittest.main()
