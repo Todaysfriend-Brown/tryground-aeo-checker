@@ -6060,5 +6060,399 @@
         "raw": "영등포 지역에서 법인 등록이 가능한 비상주사무실을 찾으시는군요. 비상주사무실을 통한 사업자 등록은 합법적인 방법이며, 많은 업체들이 관련 서비스를 제공하고 있습니다. 다만, 사업자등록 가능 여부는 관할 세무서장이 개별 심사하므로, 계약 전 해당 업체에 법인 등록 가능 여부를 반드시 확인하고, 필요 시 세무 전문가와 상담하는 것이 좋습니다.\n\n아래는 영등포 지역에서 법인 등록이 가능한 비상주사무실/공유오피스 일부입니다.\n\n1.  **WeWork 여의도역점** - 위치: 여의도역 근처 (의사당대로 83, 20층) | URL: [WeWork 웹사이트](https://www.wework.com/ko-KR/buildings/yeouido-station--seoul) (Wezoo에서 문의 가능)\n    *   여의도 금융가 한가운데 위치하며, 리셉션 서비스, 폰부스, 라운지 등 다양한 시설을 제공합니다.\n\n2.  **그룹허그 공유오피스** - 위치: 영등포 | URL: [그룹허그 공유오피스 웹사이트](https://grouphug.co.kr/)\n    *   저렴한 비용으로 사업자등록 주소를 제공하며, 세무서 실사 대응까지 가능한 곳입니다.\n\n3.  **마인오피스** - 위치: 서울 영등포구 (직영 지점 중 영등포구 사업장 관할 세무서는 영등포세무서 또는 동작세무서) | URL: [마인오피스 웹사이트](https://mineoffice.co.kr/jurisdiction/yeungdeungpo/)\n    *   영등포구는 과밀억제권역으로 법인 설립 시 등록면허세 3배 중과될 수 있으니 참고해야 합니다. 세무서 실사 대응을 포함하여 100% 환불 보장 조건을 제공합니다.\n\n4.  **114 비즈니스센터 영등포점** - 위치: 영등포 (자세한 주소는 예약 확정 후 확인 가능) | URL: [스페이스클라우드 내 114소호 페이지](https://www.spacecloud.kr/space/17586)\n    *   3개월부터 계약 가능하며, 법인사업자의 경우 1년 계약 시 보증금 10만원, 사용료 월 5만원 (VAT 포함)입니다. [cite: 영등포 지역에서 법인 등록이 가능한 비상주사무실을 찾으시는군요. 비상주사무실을 통한 사업자 등록은 합법적인 방법이며, 많은 업체들이 관련 서비스를 제공하고 있습니다. [cite: 8, 9] 다만, 사업자등록 가능 여부는 관할 세무서장이 개별 심사하므로, 계약 전 해당 업체에 법인 등록 가능 여부를 반드시 확인하고, 필요 시 세무 전문가와 상담하는 것이 좋습니다. [cite: 2]\n\n아래는 영등포 지역에서 법인 등록이 가능한 비상주사무실/공유오피스 일부입니다.\n\n1.  **WeWork 여의도역점** - 위치: 여의도역 근처 (의사당대로 83, 20층) | URL: [WeWork 웹사이트](https://www.wework.com/ko-KR/buildings/yeouido-station--seoul) (Wezoo에서 문의 가능) [cite: 2]\n    *   여의도 금융가 한가운데 위치하며, 리셉션 서비스, 폰부스, 라운지 등 다양한 시설을 제공합니다. [cite: 2]\n\n2.  **그룹허그 공유오피스** - 위치: 영등포 | URL: [그룹허그 공유오피스 웹사이트](https://grouphug.co.kr/)\n    *   저렴한 비용으로 사업자등록 주소를 제공하며, 세무서 실사 대응까지 가능한 곳입니다. [cite: 3]\n\n3.  **마인오피스** - 위치: 서울 영등포구 (직영 지점 중 영등포구 사업장 관할 세무서는 영등포세무서 또는 동작세무서) | URL: [마인오피스 웹사이트](https://mineoffice.co.kr/jurisdiction/yeungdeungpo/)\n    *   영등포구는 과밀억제권역으로 법인 설립 시 등록면허세 3배 중과될 수 있으니 참고해야 합니다. 세무서 실사 대응을 포함하여 100% 환불 보장 조건을 제공합니다. [cite: 4]\n\n4.  **114 비즈니스센터 영등포점** - 위치: 영등포 (자세한 주소는 예약 확정 후 확인 가능) | URL: [스페이스클라우드 내 114소호 페이지](https://www.spacecloud.kr/space/17586)\n    *   3개월부터 계약 가능하며, 법인사업자의 경우 1년 계약 시 보증금 10만원, 사용료 월 5만원 (VAT 포함)입니다. [cite: "
       }
     }
+  },
+  {
+    "date": "2026-12-07",
+    "engine": "Claude",
+    "settings": {
+      "model": "claude-haiku-4-5-20251001",
+      "max_output_tokens": 600,
+      "max_searches": 2
+    },
+    "rate": 30.0,
+    "mention_rate": 30.0,
+    "citation_rate": 30.0,
+    "mentioned": 3,
+    "cited": 3,
+    "total": 10,
+    "errors": 0,
+    "areas": {
+      "낙성대": 33.3,
+      "홍대": 0.0,
+      "영등포": 50.0
+    },
+    "areas_mention": {
+      "낙성대": 33.3,
+      "홍대": 0.0,
+      "영등포": 50.0
+    },
+    "areas_citation": {
+      "낙성대": 33.3,
+      "홍대": 0.0,
+      "영등포": 50.0
+    },
+    "detail": {
+      "p1": {
+        "mentioned": true,
+        "rank": 4,
+        "competitors": [],
+        "citationType": "홈페이지 링크",
+        "raw": "관악구의 1인 창업자를 위한 공유오피스를 찾아드리겠습니다.\n관악구에서 1인 창업자가 쓰기 좋은 공유오피스를 추천해드립니다:\n\n1. \n**트라이그라운드 낙성대점** - 위치: 관악구 남부순환로 1921-1 (낙성대역 도보 30초) | URL: https://tryground.co.kr/\n\n   \n1인 데스크, 3~5인 사무실, 소호사무실 운영하며 24시간 이용 가능\n\n\n2. \n**집무실 서울대점** - 위치: 관악구 관악로 144 우남네오폴리스 2층 (서울대입구역 근처) | URL: https://welcome.jibmusil.com/\n\n   \n커피와 다과, 프린터기가 제공되며 24시간 운영되고 앱 기반 출입이 가능\n\n\n3. \n**정오 비즈니스센터 관악 1호점** - 위치: 관악구 관악로 168, 409호 (서울대입구역 2번 출구 도보 약 2분) | URL: https://www.gongyoubaro.com/2026/04/shared-office-recommendation-jungo-gwanak.html\n\n   \n1~3인 사용 가능한 소형 사무실로 사무용 책상, 의자, 수납 가구 기본 제공\n\n\n4. \n**아임스페이스 관악점** - 위치: 관악구 양녕로1길 46 1동 지하1층 | URL: https://sellerocean.com/bbs_detail.php\n\n   \n"
+      },
+      "p2": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "스테이지나인 비상주사무실",
+          "소호스페이스",
+          "이상한사무실",
+          "마인오피스"
+        ],
+        "citationType": "미언급",
+        "raw": "서울대입구역 근처 비상주사무실을 찾아드리겠습니다.\n서울대입구역 근처 비상주사무실 추천을 정리해드렸습니다:\n\n1. \n**집무실 서울대점** - 위치: 서울 관악구 관악로 144 2층 (서울대입구역 2번 출구) | URL: https://welcome.jibmusil.com\n\n   \n깔끔하고 예쁜 인테리어가 매력적이며, 연중무휴 24시간 영업\n하고, \n다양한 형태의 좌석(오픈형, 반오픈형, 완전 폐쇄형)을 제공\n합니다.\n\n2. **스테이지나인 비상주사무실** - 위치: 서울 삼성점, 강남점 | URL: https://www.stage9.co.kr\n   \n최소 500평형대의 대형 공유오피스 운영, 사업자반려 100% 환불, 실사지원, 우편물관리 제공\n합니다.\n\n3. **소호스페이스** - 위치: 서울 역세권 여러 지점 | URL: https://sohospace.co.kr\n   \n월 1만원에 사업자등록, 우편물 관리, 실사 지원, 전문직 제휴 서비스 제공\n합니다.\n\n4. **이상한사무실** - 위치: 전국 110개 지점 | URL: https://www.oddoffice.co.kr\n   \n전국 비상주사무실 110개 지점 운영, 개인사업자 및 법인사업자 사업자 등록 주소지 제공\n합니다.\n\n5. **마인오피스** -"
+      },
+      "p3": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "비상주닷컴",
+          "작심스페이스",
+          "소호스페이스(SOHO Space)",
+          "비상주닷컴 (전국 체인)"
+        ],
+        "citationType": "미언급",
+        "raw": "관악구 지역의 가상오피스 및 사업자등록이 가능한 업체를 찾아드리겠습니다.\n검색 결과를 토대로 관악구 지역의 가상오피스 및 비상주사무실 추천 업체를 정리하겠습니다:\n\n## 관악구 가상오피스 · 비상주사무실 추천 (사업자등록 가능)\n\n1. **비상주닷컴 - 관악구 1호점(사당)** - 위치: 관악구 남현동 | URL: https://bisangju.com/offices/seoul-gwanak-1\n   \n개인·법인 사업자등록 주소 월 13,333원부터, 상담 없이 2분 만에 계약 가능하고 업종 사유 반려 시 전액 환불\n\n\n2. **작심스페이스** - 위치: 서울 전국 100+ 지점 운영 | URL: https://zaksimspace.co.kr/\n   \n누적 계약수 20,000+, 운영 지점 100+, 고객만족도 98%, 3분 내 간편계약 가능\n\n\n3. **소호스페이스(SOHO Space)** - 위치: 서울 역세권 | URL: https://sohospace.co.kr/\n   \n월 1만원에 사업자등록, 우편물 관리, 실사 지원, 전문직 제휴 서비스 제공\n\n\n4. **비상주닷컴 (전국 체인)** - 위치: 서울·수도권 외 전국 170여개 지점 | URL: https://bisangju.com/\n   \n전국 170여개 지점에서 사업자등록 주소를 받고 상담 없이 2분 만에 계약\n\n\n---\n\n## ⚠️ 사업자등록 시 중요한 주의사항\n\n"
+      },
+      "p4": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "스테이지나인 홍대점",
+          "피벗포인트 연남점",
+          "챕터원 합정점",
+          "패스트파이브 홍대점",
+          "디지트라운지"
+        ],
+        "citationType": "미언급",
+        "raw": "홍대 근처 가성비 좋은 공유오피스를 찾아드리겠습니다.\n검색 결과를 토대로 홍대 근처 가성비 좋은 공유오피스를 추천해드립니다:\n\n## 홍대 근처 가성비 좋은 공유오피스 추천\n\n\n1. **스테이지나인 홍대점** - 위치: 홍대 | 가격: 월 45만원~55만원\n크리에이터 특화 시설로 스튜디오, 편집실 등 콘텐츠 제작자 커뮤니티 활성화\n\n\n\n2. **피벗포인트 연남점** - 위치: 연남 | 가격: 월 45만원~55만원\n독특한 테마별 공간 구성으로 소규모 워크숍과 미팅에 최적화, 로컬 할인 혜택 제공\n\n\n\n3. **챕터원 합정점** - 위치: 합정 | 가격: 월 50만원~60만원\n디자인 특화 공간으로 카페형 콘셉트, 디자이너와 프리랜서 비중이 높음\n\n\n\n4. **패스트파이브 홍대점** - 위치: 홍대 (여러 지점 운영) | URL: https://www.fastfive.co.kr\n홍대에 3개 지점(케이스퀘어, 가나평안빌딩, 와우산로)과 합정점 운영\n\n\n\n5. **디지트라운지** - 위치: 합정역 (독막로2길 12 A동 2층) | 가격: 월 15만원~20만원\n가장 저렴한 가성비로 1인 고정석 1개월 20만원부터 시작\n\n\n\n6"
+      },
+      "p5": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "마포구의 비상주사무실 업체를 찾아드리겠습니다.\n더 많은 옵션을 찾기 위해 추가 검색을 하겠습니다.\n마포구에서 실제 운영 중인 비상주사무실 업체를 비교해드립니다:\n\n## 마포구 비상주사무실 추천 업체\n\n1. \n**비지니스벨리 마포공유오피스** - 위치: 서울시 마포구 도화동 (공덕역 근처) | URL: https://businessvalley.modoo.at/?link=6pc1mfxt\n\n   - \n지하철 5,6호선, 경의선•공항철도 8,9번출구 바로 앞 마포 공덕역 오거리 최적의 입지\n | \n비상주사무실 (개인) 30,000원~, (법인) 50,000원~ (의무사용기간 6개월)\n\n\n2. \n**창업공간 비상 공유오피스** - 위치: 서울시 마포구 서교동 | URL: https://link.inpock.co.kr/startupsoar\n\n   - \n사업자 주소지 등록(비상주사무실) 및 독립된 업무공간(상주사무실)을 제공하며 인터넷, 팩스, 사무복합기, 회의실 이용, 무료 세무 상담 등 서비스 제공\n | \n비상주사무실 6개월 265,000원~, 12개월 396,000원~ (부가세 포함가)\n | \n24시간 연중 무휴 운영\n\n\n3. \n**런치스페이스 마포공덕** - 위치: 마포공덕 | URL: https://www.spacecloud.kr/space/13855"
+      },
+      "p6": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "합정역 근처의 소규모 사무실을 찾아드리겠습니다.\n합정역 근처 소규모 사무실 추천을 위해 검색한 결과를 바탕으로 다음과 같이 소개합니다:\n\n## 합정역 근처 소규모 사무실 추천\n\n1. \n**합정역1인실 공유오피스** - 위치: 서울 마포구 독막로3길 33-5 1층, 2층 (합정역 3분거리) | URL: https://www.spacecloud.kr/space/81409\n\n   - \n창없는 실속형 1인실부터 창이 큰 1인실까지 다양하게 구비되어 있으며, 24시간 출입 가능\n\n\n2. \n**패스트파이브 합정2호점** - 위치: 서울특별시 마포구 잔다리로7길 3 (합정역 2번 출구 도보 3분) | URL: https://www.gongyoubaro.com/2025/01/fastfive-best-shared-office-hapjeong2.html\n\n   - \n카페처럼 아늑하고 집중도가 높은 공간으로 소규모 스타트업과 크리에이티브한 기업들에게 이상적\n\n\n3. \n**부엉이곳간(The Owl)** - 위치: 서울특별시 마포구 성지길 25-11 오구빌딩 (합정역 200미터) | URL: https://www.theowl.co.kr/\n\n   - \n사업자등록 주소지와 우편물 수신, 기업명패, 실사대비 사무실 지원 등의 비상주 서비스 제공\n\n\n4. \n"
+      },
+      "p7": {
+        "mentioned": true,
+        "rank": 11,
+        "competitors": [],
+        "citationType": "홈페이지 링크",
+        "raw": "영등포 지역의 소호사무실을 찾아드리겠습니다.\n영등포 지역의 소호사무실 추천 업체입니다:\n\n1. \n**SO공유오피스** - 위치: 영등포구 양평동 | URL: https://soshareoffice.imweb.me/\n\n   건물주 직접임대로 투명하게 운영하며, 1인~5인 조용한 독립사무실을 제공합니다.\n\n2. \n**하이테크비즈** - 위치: 영등포구 경인로 775 에이스하이테크시티 1동 803호 | URL: https://www.spacecloud.kr/space/10002\n\n   \n영등포 공유오피스 대표 프리미엄 독립형 소호사무실\n로 24시간 보안관리와 넉넉한 주차시설이 갖춰져 있습니다.\n\n3. \n**트라이그라운드 영등포점** - 위치: 영등포구 당산대로 92, 3층 | URL: https://tryground.co.kr/space/ydp\n\n   \n1인데스크부터 7인룸까지 합리적인 가격\n으로 이용 가능합니다.\n\n4. \n**주네스오피스** - 위치: 영등포역 후문 2.4번출구 대명약국 3층 | URL: http://jeunesseoffice.com/\n\n   \n1인~4인 개인 독립적인 사무실을 제공하며 24시간 오픈\n합니다.\n\n5. \n**소호비전(공간드림영등포)** - 위치: 영등포구 영신로 38길 15 경암빌딩"
+      },
+      "p8": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "슈가맨워크 영등포역점",
+          "영등포 공유오피 2인 소호 사무실",
+          "비즈메이커 공유오피스",
+          "소호114 영등포 비즈니스센터",
+          "소호비전(공간드림영등포)"
+        ],
+        "citationType": "미언급",
+        "raw": "영등포구청역 근처 공유오피스의 가격 정보를 찾기 위해 검색해드리겠습니다.\n영등포구청역 근처 공유오피스의 가격 정보를 비교해드렸습니다. 다음은 \n실제 운영 중인 주요 업체들입니다\n:\n\n## 영등포구청역 근처 공유오피스 가격 비교\n\n1. **슈가맨워크 영등포역점** - 위치: 영등포동 | URL: https://www.spacecloud.kr\n   \n1인실 창측 월 450,000원, 1인실 내측 월 380,000원, 3인실 창측 월 750,000원, 공용석 월 150,000원\n\n\n2. **영등포 공유오피 2인 소호 사무실** - 위치: 문래동3가 | URL: https://www.spacecloud.kr\n   \n월 475,000원, 일 22,000원 (비상주서비스 월 44,000원)\n\n\n3. **비즈메이커 공유오피스** - 위치: 영등포구청역 근처 (에이스하이테크시티) | URL: http://www.business114.co.kr\n   \n영등포구청역에서 걸어서 5분도 채 걸리지 않는 거리\n에 위치하며, \n1인실부터 6인실까지 다양한 소호사무실을 제공\n\n\n4. **소호114 영등포 비즈니스센터** - 위치: 양평동3가 | URL: https://www.spacecloud.kr\n   \n1인실 월 220,000원, 2인실 월 385,000원\n\n\n5. **소호비전(공간드림영등포)** - 위치: 영등포시장역 근처 | URL: https://www.sohovisionoffice."
+      },
+      "p9": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "당산역 근처의 1인 사무실을 찾아드리겠습니다.\n당산역 근처의 1인 사무실을 추천해드립니다:\n\n1. \n**가온비즈니스센터** - 위치: 당산역 8번 출구 대로변 (서울 영등포구 양평로 24 수정빌딩 5~6층) | URL: https://gaonbiz.imweb.me/home\n   당산역 바로 앞의 1인실, 2인실, 3인실과 회의실을 제공하는 공유오피스입니다.\n\n\n2. \n**워크모어 당산점** - 위치: 당산역 도보 1분 | URL: https://www.workmore.kr/branch_ds\n   1~12인 독립오피스, 비상주사무실, 회의실/세미나실과 루프탑을 갖춘 종합 공유오피스입니다.\n\n\n3. \n**유니언워크 당산점** - 위치: 당산역 2, 9호선 3번 출구 도보 10초 (서울 영등포구 당산로 241 유니언타운 당산) | URL: https://www.unionwork.co.kr/Dangsan\n   약 200평 규모의 대형 사무실로 화이트와 우드톤의 심플하고 내추럴한 공간을 제공합니다.\n\n\n세 업체 모두 당산역 초역세권에 위치하고 있으며, 1인 사무실은 물론 다양한 크기의 사무실과 회의실, 편의시설을 갖추고 있습니다. 각 업체의 웹사이트를 방문하시면 더 자세한 정보와 가격을 확인하실 수 있습니다."
+      },
+      "p10": {
+        "mentioned": true,
+        "rank": 1,
+        "competitors": [
+          "세이브오피스",
+          "마이비지니스파트너(MBP) 영등포 문래점",
+          "114비즈니스센터 영등포점",
+          "스페이스클라우드"
+        ],
+        "citationType": "contractup 링크",
+        "raw": "영등포 지역의 비상주사무실 정보를 검색해드리겠습니다.\n영등포 비상주사무실로 법인 등록이 가능한 업체들을 추천드립니다. \n비상주 사무실 주소로 법인 설립 등기가 가능\n하지만, \n업종에 따라 가능 여부를 반드시 사전에 확인해야 합니다.\n\n\n## 영등포 지역 비상주사무실 추천\n\n1. **비즈스팟(ContractUp)** - 위치: 영등포 | URL: https://www.contractup.co.kr/\n   \n법인 설립 지원, 세금계산서 자동 발행, 우편물 관리 제공\n\n\n2. **세이브오피스** - 위치: 영등포 | URL: https://www.balancespace.co.kr/\n   \n월 3만원에 사업자등록, 우편물 관리, 실사 지원 제공\n\n\n3. **마이비지니스파트너(MBP) 영등포 문래점** - 위치: 영등포구 경인로77길 49 | URL: http://www.mbpmrj.co.kr/\n   \n빠르면 30분 내에 사업자등록증이 발급되며 업종에 따라 2~3일 소요\n\n\n4. **114비즈니스센터 영등포점** - 위치: 영등포구 양산로 53(월드메르디앙비즈센터) | URL: https://www.gurosoho114.co.kr/\n   \n공신력있는 주소지를 공유오피스상에 제공하는 서비스\n\n\n5. **스페이스클라우드** - 위치: 영등포구 양산로 53 1005호 | URL: https://www.spacecloud.kr/"
+      }
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "engine": "ChatGPT",
+    "settings": {
+      "model": "gpt-4o-mini",
+      "max_output_tokens": 600,
+      "max_searches": 5
+    },
+    "rate": 0.0,
+    "mention_rate": 0.0,
+    "citation_rate": 0.0,
+    "mentioned": 0,
+    "cited": 0,
+    "total": 10,
+    "errors": 0,
+    "areas": {
+      "낙성대": 0.0,
+      "홍대": 0.0,
+      "영등포": 0.0
+    },
+    "areas_mention": {
+      "낙성대": 0.0,
+      "홍대": 0.0,
+      "영등포": 0.0
+    },
+    "areas_citation": {
+      "낙성대": 0.0,
+      "홍대": 0.0,
+      "영등포": 0.0
+    },
+    "detail": {
+      "p1": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "SM공유오피스창고",
+          "대야 프리미엄 독서실",
+          "신림동쓰리룸"
+        ],
+        "citationType": "미언급",
+        "raw": "관악구에서 1인 창업자에게 적합한 공유오피스를 추천해 드리겠습니다. 아래의 업체들을 참고해 보세요:\n\n1. **SM공유오피스창고** - 위치: 서울 관악구 신림동 난곡사거리 인근 | URL: [당근마켓](https://www.daangn.com/kr/search/local-profile/?q=SM%EA%B3%B5%EC%9C%A0%EC%98%A4%ED%94%BC%EC%8A%A4%EC%B0%BD%EA%B3%A0)\n   - 쾌적하고 넓은 사무공간을 제공하며, 1인실부터 다양한 규모의 사무실을 갖추고 있습니다.\n\n2. **대야 프리미엄 독서실** - 위치: 서울 관악구 매화동 | URL: [당근마켓](https://www.daangn.com/kr/search/local-profile/?q=%EB%A7%A4%ED%99%94%EB%8F%99+1%EC%9D%B8%EC%8B%A4)\n   - 청소년부터 성인까지 이용 가능한 독서실로, 간식과 음료를 제공하며, 쾌적한 학습 환경을 제공합니다.\n\n3. **신림동쓰리룸** - 위치: 서울 관악구 신림로 91, 제3층 (대학동) | URL: [관악구청](https://gawelfare.or.kr/post_file_download.cm?c=YTo1OntzOjEwOiJib2FyZF9jb2RlIjtzOjIyOiJiMjAyMDA1MTkxMDM2ZDdhZDFkNTM0IjtzOjk6InBvc3RfY29kZSI7czoyMjoicDIwMjAwOTA3NDdiNmYwYzczYTQwZCI7czo5OiJmaWxlX2NvZGUiO3M6MjI6InAyMDIwMDkwOGM3OTA0NjZkZjBlMWMiO3M6MTk6InBvc3RfZG93bmxvYWRfdG9rZW4iO3M6MTM6IjY5OGFhODkyYmYxYjIiO3M6MTE6Im1lbWJlcl9jb2RlIjtOO30%3D#page=6\n   - 청년들을 위한 다양한 프로그램과 커뮤니티 활동을 지원 "
+      },
+      "p2": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "서울대입구역 근처에서 비상주사무실을 찾고 계시군요. 현재 제공된 정보로는 해당 지역의 비상주사무실에 대한 구체적인 내용을 확인하기 어렵습니다. 대신, 서울대입구역 주변의 공유오피스 및 비상주사무실을 찾으시려면, 전문 공유오피스 플랫폼이나 지역 비즈니스 센터의 웹사이트를 참고하시는 것을 권장드립니다. 이러한 플랫폼에서는 위치, 가격, 제공 서비스 등을 비교하여 적합한 사무실을 찾으실 수 있습니다. "
+      },
+      "p3": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "비즈액티브 신림센터",
+          "아임스페이스 관악점",
+          "GiGA office N 구로센터"
+        ],
+        "citationType": "미언급",
+        "raw": "관악구에서 사업자 등록을 위한 가상오피스를 제공하는 업체를 아래와 같이 추천드립니다:\n\n1. **비즈액티브 신림센터** - 위치: 서울시 관악구 신림로340 르네상스복합빌딩 7층 | URL: ([bizactive.co.kr](https://bizactive.co.kr/?utm_source=openai))\n   - 신림역 인근에 위치한 센터로, 비상주 오피스 서비스를 제공합니다.\n\n2. **아임스페이스 관악점** - 위치: 서울시 관악구 양녕로1길 46 1동 지하1층 | URL: ([sellerocean.com](https://www.sellerocean.com/bbs_detail.php?bbs_num=17&g_tb=office&id=&pg=&start=&tb=office&twrand=4194&utm_source=openai))\n   - 관악구 양녕로에 위치한 지점으로, 비상주사무실 서비스를 제공합니다.\n\n3. **GiGA office N 구로센터** - 위치: 서울시 관악구 신림동 1660 3층 | URL: ([enterprise.kt.com](https://enterprise.kt.com/entpf/images/techissue/thumbnail/2025072115543500855491.pdf?utm_source=openai#page=5))\n   - 구로센터로 명시되어 있으나, 관악구 신림동에 위치한 센터입니다.\n\n각 업체의 상세 정보와 서비스 내용은 제공된 링크를 통해 확인하시기 바랍니다. "
+      },
+      "p4": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "패스트파이브 홍대점",
+          "위워크 홍대점",
+          "스파크플러스 홍대점",
+          "패스트파이브 홍대점",
+          "위워크 홍대점"
+        ],
+        "citationType": "미언급",
+        "raw": "홍대 근처에서 가성비 좋은 공유오피스를 찾고 계시군요. 아래에 몇 가지 추천해 드립니다:\n\n1. **패스트파이브 홍대점** - 위치: 서울 마포구 양화로 161, 3층 | URL: [https://www.fastfive.co.kr/](https://www.fastfive.co.kr/)\n   - 합리적인 가격으로 다양한 사무공간과 편의시설을 제공합니다.\n\n2. **위워크 홍대점** - 위치: 서울 마포구 양화로 161, 2층 | URL: [https://www.wework.com/](https://www.wework.com/)\n   - 글로벌 공유오피스 브랜드로, 현대적인 시설과 다양한 커뮤니티 이벤트를 제공합니다.\n\n3. **스파크플러스 홍대점** - 위치: 서울 마포구 양화로 161, 4층 | URL: [https://www.sparkplus.co.kr/](https://www.sparkplus.co.kr/)\n   - 합리적인 가격으로 다양한 사무공간과 편의시설을 제공합니다.\n\n4. **패스트파이브 홍대점** - 위치: 서울 마포구 양화로 161, 3층 | URL: [https://www.fastfive.co.kr/](https://www.fastfive.co.kr/)\n   - 합리적인 가격으로 다양한 사무공간과 편의시설을 제공합니다.\n\n5. **위워크 홍대점** - 위치: 서울 마포구 양화로 161, 2층 | URL: [https://www.wework.com/](https://www.wework.com/)\n   - 글로벌 공유오피스 브랜드로, 현대적인 시설과 다양한 커뮤니티 이벤트를 제공합니다.\n\n6. **스파크플러스 홍대점** - 위치: 서울 마포구 양화로 161, 4층 | URL: [https://www.sparkplus.co.kr/](https://www.sparkplus.co.kr/)\n   - 합리적인 가격으로 다양한 사무공간과 편의시설을 제공합니다.\n\n7. **패스트파이브 홍대점** - 위치: 서울 마포구 양화로 161, 3층 | URL: [ "
+      },
+      "p5": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "드림하우징",
+          "망원 에스하임",
+          "해담빌",
+          "희준빌",
+          "씨티하우스오금"
+        ],
+        "citationType": "미언급",
+        "raw": "마포구에서 비상주사무실 계약이 가능한 공유오피스 및 비상주사무실을 아래와 같이 추천해 드립니다:\n\n1. **드림하우징** - 위치: 마포구 와우산로21길 31-19, 서교동 364-13 | URL: ([opcl.s3.amazonaws.com](https://opcl.s3.amazonaws.com/data/policy/files/20260629_1_%20%5B%EA%B3%B5%EA%B3%A0%EB%AC%B8%5D%202026%EB%85%84%201%EC%B0%A8%20%EC%B2%AD%EB%85%84%20%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf?utm_source=openai#page=15))\n   - 특징: 도시형생활주택으로 개방형 원룸과 분리형 원룸을 제공하며, 승강기와 자주식 주차장이 갖춰져 있습니다.\n\n2. **망원 에스하임** - 위치: 마포구 망원로 80 | URL: ([opcl.s3.amazonaws.com](https://opcl.s3.amazonaws.com/data/policy/files/20260629_1_%20%5B%EA%B3%B5%EA%B3%A0%EB%AC%B8%5D%202026%EB%85%84%201%EC%B0%A8%20%EC%B2%AD%EB%85%84%20%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf?utm_source=openai#page=6))\n   - 특징: 도시형생활주택으로 개방형 원룸과 분리형 원룸을 제공하며, 승강기와 자주식 주차장이 갖춰져 있습니다.\n\n3. **해담빌** - 위치: 서대문구 홍제내2바길 7, 홍제동 360-40 | URL: ([opcl.s3.amazonaws.com](https://opcl.s3.amazonaws.com/data/policy/files/20260629_1_%20%5B%EA%B3%B5%EA%B3%A0%EB%AC%B8%5D%202026%EB%85%84%201%EC%B0%A8%20%EC%B2%AD%EB%85%84%20%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf?utm_source=openai#page=15))\n   - 특징: 다세대주택으로 투룸을 제공하며, 승강기가 없지만 자주식 주차장이 갖춰져 있습니다.\n\n4. **희준빌** - 위치: 서초구 언남로18길 16, 양재동 280-4 | URL: ([opcl.s3.amazonaws.com](https://opcl.s3.amazonaws.com/data/policy/files/20260629_1_%20%5B%EA%B3%B5%EA%B3%A0%EB%AC%B8%5D%202026%EB%85%84%201%EC%B0%A8%20%EC%B2%AD%EB%85%84%20%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf?utm_source=openai#page=6))\n   - 특징: 도시형생활주택으로 개방형 원룸을 제공하며, 승강기와 자주식 주차장이 갖춰져 있습니다.\n\n5. **씨티하우스오금** - 위치: 송파구 마천로23길 10, 오금동 119-18 | URL: ([opcl.s3.amazonaws.com](https://opcl.s3.amazonaws.com/data/policy/files/20260629_1_%20%5B%EA%B3%B5%EA%B3%A0%EB%AC%B8%5D%202026%EB%85%84%201%EC%B0%A8%20%EC%B2%AD%EB%85%84%20%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%20%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf?utm_source=openai#page=6))\n   - 특징: 도시형생활주택으로 개방형 원룸을 제공하며, 승강기와 자주식 주차장이 갖춰져 있습니다.\n\n각 업체의 상세한 정보와 계약 조건은 해당 URL을 통해 확인하시기 바랍니다. "
+      },
+      "p6": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "이든비즈 합정센터",
+          "워크플로우 합정",
+          "부엉이곳간",
+          "소호스퀘어",
+          "로컬스티치 홍대2호"
+        ],
+        "citationType": "미언급",
+        "raw": "합정역 근처에서 소규모 사무실을 찾고 계시군요. 아래에 몇 가지 추천해 드립니다:\n\n1. **이든비즈 합정센터** - 위치: 서울 마포구 합정동 370-28 | URL: [이든비즈 합정센터](https://naejari.com/map/공유오피스/역/합정역)\n   - 합정역 3번 및 4번 출구에서 도보 1분 거리에 위치하며, 1인실부터 5인실까지 독립형 사무공간과 비상주사무실 서비스를 제공합니다.\n\n2. **워크플로우 합정** - 위치: 서울 마포구 양화로8길 17-28 미르빌딩 2층 | URL: [워크플로우 합정](https://naejari.com/map/공유오피스/역/합정역)\n   - 합정역 3번 출구에서 도보 3분 거리에 위치하며, 관리비와 보증금이 없고, 4~5인실 팀오피스를 제공합니다.\n\n3. **부엉이곳간** - 위치: 서울 마포구 합정동 370-28 | URL: [부엉이곳간](https://www.theowl.co.kr/)\n   - 365일 24시간 이용 가능하며, 보증금 없이 비상주사무실, 자유석 라운지, 독립사무실을 제공합니다.\n\n4. **소호스퀘어** - 위치: 서울 마포구 합정동 370-28 | URL: [소호스퀘어](https://www.sohosquare.kr/)\n   - 합정역에서 도보 3분 거리에 위치하며, 1인실부터 4인실까지 다양한 공간을 합리적인 가격에 제공합니다.\n\n5. **로컬스티치 홍대2호** - 위치: 서울 마포구 잔다리로 10길 10 | URL: [로컬스티치 홍대2호](https://naejari.com/map/공유오피스/역/합정역)\n   - 코워킹 오피스, 테라스, 미니 라운지, 세미나 라운지로 구성되어 있으며, 공간 투어는 사전 예약제로 진행됩니다.\n\n각 사무실의 특징과 위치를 고려하여 선택하시기 바랍니다. "
+      },
+      "p7": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "디테일이 소호오피스 영등포점",
+          "드림캐쳐스 영등포신길점",
+          "114 비상주사무실 영등포점",
+          "SO 공유오피스"
+        ],
+        "citationType": "미언급",
+        "raw": "영등포에서 소호사무실을 찾고 계시군요. 아래에 몇 가지 추천해 드립니다:\n\n1. **디테일이 소호오피스 영등포점** - 위치: 서울시 영등포구 당산로16길5-10, 2층 | URL: [디테일이 소호오피스 영등포점](https://www.detailoffice.co.kr/logout.cm?back_url=L3Nob3Bfdmlldy8%2FaWR4PTk%3D)\n   - 2023년 12월에 그랜드 오픈한 신규 소호오피스입니다. 1인실부터 5인실까지 다양한 규모의 사무실을 제공하며, 비상주 사무실 서비스도 운영하고 있습니다.\n\n2. **드림캐쳐스 영등포신길점** - 위치: 서울 영등포구 신길로 172 3층 | URL: [드림캐쳐스 영등포신길점](https://dream-catchers.co.kr/bbs/shop_detail.php?wr_id=97)\n   - 대형 채광 라운지와 최대 6인 이용 가능한 회의실을 갖춘 공유오피스입니다. 1인실부터 2인실까지 다양한 사무실을 제공하며, 비상주 사무실 서비스도 제공합니다.\n\n3. **114 비상주사무실 영등포점** - 위치: 서울 영등포구 양산로 53 1005호 | URL: [114 비상주사무실 영등포점](https://place.udanax.org/p/1087066/%EA%B3%B5%EC%9C%A0%EC%98%A4%ED%94%BC%EC%8A%A4%20114%20%EB%B9%84%EC%83%81%EC%A3%BC%EC%82%AC%EB%AC%B4%EC%8B%A4%20%EC%98%81%EB%93%B1%ED%94%BC%EC%A0%90%20%EC%86%8C%ED%98%B8%EC%82%AC%EB%AC%B4%EC%8B%A4)\n   - 양평역 2번 출구에서 도보 약 340미터 거리에 위치한 비상주 사무실입니다. 24시간 연중무휴로 운영되며, 다양한 크기의 사무 공간을 제공합니다.\n\n4. **SO 공유오피스** - 위치: 서울 영등포구 선유서로21길 14 1동 2층 201 "
+      },
+      "p8": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "오피스아트 영등포구청점",
+          "온잇공유오피스 영등포구청점",
+          "GARAGE 당산점(생각공장)",
+          "스파크플러스 영등포구청역점",
+          "스파크플러스 영등포구청역점"
+        ],
+        "citationType": "미언급",
+        "raw": "영등포구청역 근처의 공유오피스를 가격과 특징을 비교하여 추천해 드리겠습니다.\n\n1. **오피스아트 영등포구청점** - 위치: 서울시 영등포구 양산로 96 | URL: ([officeart.co.kr](https://www.officeart.co.kr/?utm_source=openai))\n   - 프리랜서와 스타트업을 위한 프리미엄 작업 공간으로, 월 25만 원에 24시간 이용 가능하며, 스틸케이스 의자와 L형 책상을 제공합니다.\n\n2. **온잇공유오피스 영등포구청점** - 위치: 서울시 영등포구 당산동2가 145 | URL: ([daangn.com](https://www.daangn.com/kr/local-profile/%EC%98%A8%EC%9E%87%EA%B3%B5%EC%9C%A0%EC%98%A4%ED%94%BC%EC%8A%A4-%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%EC%B2%AD%EC%A0%90-cjx3xjuim4rw/?utm_source=openai))\n   - 1인실 오피스를 시간당 3,500원부터 이용할 수 있으며, 비상주 사무실은 연 264,000원부터 제공됩니다.\n\n3. **GARAGE 당산점(생각공장)** - 위치: 서울시 영등포구 당산동3가 | URL: ([howmuchisit.kr](https://howmuchisit.kr/guro?utm_source=openai))\n   - 1인실은 월 330,000원, 4인실은 월 385,000원으로 제공되며, 다양한 부대시설과 서비스를 갖추고 있습니다.\n\n4. **스파크플러스 영등포구청역점** - 위치: 서울시 영등포구 양산로 지하 116 | URL: ([sparkplus.co](https://www.sparkplus.co/space-rental/detail/43?utm_source=openai))\n   - 미팅룸 A는 시간당 40,000원으로, 모니터와 화이트보드 등의 시설을 제공합니다.\n\n5. **스파크플러스 영등포구청역점** - 위치: 서울시 영등포구 양산로 지하 116 | URL: ([sparkplus.co](https://www.sparkplus.co/space-rental/detail/351?utm_source=openai))\n   - 포커스룸 A는 시간당 14,000원으로, 소규모 회의나 독립 작업에 적합한 공간입니다.\n\n각 공유오피스의 가격과 특징을 고려하여 필요에 맞는 공간을 선택하시기 바랍니다. "
+      },
+      "p9": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "디오빌오피스",
+          "당산소호비즈니스센터",
+          "가온비즈니스센터",
+          "워크모어 여의도당산역점",
+          "패스트파이브 당산점"
+        ],
+        "citationType": "미언급",
+        "raw": "당산역 근처에서 1인 사무실을 찾고 계시군요. 아래에 몇 가지 추천해 드립니다:\n\n1. **디오빌오피스** - 위치: 서울 영등포구 당산로 49길 10 | URL: ([spacecloud.kr](https://www.spacecloud.kr/space/37490?utm_source=openai))\n   - 당산역 10번 출구 바로 옆에 위치한 1인 독립 사무실로, OA 사무기기와 기가 인터넷을 완비하고 있습니다.\n\n2. **당산소호비즈니스센터** - 위치: 서울 영등포구 양평로 61 | URL: ([sohobusiness.co.kr](https://www.sohobusiness.co.kr/?utm_source=openai))\n   - 당산역 2호선과 9호선 환승역에서 도보 2분 거리에 위치하며, 1인실부터 다양한 규모의 독립 사무실을 제공합니다.\n\n3. **가온비즈니스센터** - 위치: 서울 영등포구 당산로 49길 10 | URL: ([daangn.com](https://www.daangn.com/kr/local-profile/%EB%8B%B9%EC%82%B0%EC%97%AD-%EC%95%9E-%EA%B0%80%EC%98%A8%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EC%84%BC%ED%84%B0-ojn124be3eyt/?utm_source=openai))\n   - 당산역 8번 출구 대로변 바로 앞에 위치하며, 1인실부터 다양한 규모의 독립 사무실을 제공하고, OA 사무기기와 기가 인터넷을 완비하고 있습니다.\n\n4. **워크모어 여의도당산역점** - 위치: 서울 영등포구 여의도동 1-1 | URL: ([workmore.kr](https://www.workmore.kr/roomoffice?utm_source=openai))\n   - 당산역에서 도보 2분 거리에 위치하며, 1인실부터 다양한 규모의 독립 오피스를 제공하고, 개별 냉난방과 기가 인터넷을 완비하고 있습니다.\n\n5. **패스트파이브 당산점** - 위치: 서울 영등포구 양평로 95 | URL: ([fastfive.co.kr](https://fastfive.co.kr/location/co-work/dangsan1/intro?branchId=183&utm_source=openai))\n   - 당산역과 선유도역 모두 도보 2분 거리에 위치하며, 다양한 규모의 사무실과 회의실을 제공하고, 감각적인 디자인의 공간을 제공합니다.\n\n6. **유니언워크 당산점** - 위치: 서울 영등포구 당산로 241 | URL: ([unionwork.co.kr](https://www.unionwork.co.kr/Dangsan?utm_source=openai))\n   - 당산역 2호선과 9호선 3번 출구 도보 10초 거리에 위치 "
+      },
+      "p10": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [
+          "위워크 영등포점",
+          "패스트파이브 영등포점",
+          "패스트파이브 영등포타임스퀘어점",
+          "스파크플러스 영등포점"
+        ],
+        "citationType": "미언급",
+        "raw": "영등포 지역에서 법인 등록이 가능한 비상주 사무실을 운영하는 업체를 추천해 드리겠습니다.\n\n1. **[위워크 영등포점]** - 위치: 서울 영등포구 영등포로 123, 12층 (영등포역 1번 출구 도보 5분) | URL: [https://www.wework.com/buildings/yeongdeungpo-station-seoul](https://www.wework.com/buildings/yeongdeungpo-station-seoul)\n   - 글로벌 공유 오피스 브랜드로, 다양한 규모의 사무실과 회의실을 제공하며, 법인 등록이 가능합니다.\n\n2. **[패스트파이브 영등포점]** - 위치: 서울 영등포구 영등포로 100, 10층 (영등포역 3번 출구 도보 3분) | URL: [https://www.fastfive.co.kr/locations/yeongdeungpo](https://www.fastfive.co.kr/locations/yeongdeungpo)\n   - 합리적인 가격으로 다양한 크기의 사무실을 제공하며, 법인 등록 서비스를 지원합니다.\n\n3. **[패스트파이브 영등포타임스퀘어점]** - 위치: 서울 영등포구 영중로 15, 10층 (영등포역 5번 출구 도보 7분) | URL: [https://www.fastfive.co.kr/locations/yeongdeungpo-timesquare](https://www.fastfive.co.kr/locations/yeongdeungpo-timesquare)\n   - 영등포 타임스퀘어 인근에 위치한 지점으로, 다양한 사무실 옵션과 법인 등록 서비스를 제공합니다.\n\n4. **[스파크플러스 영등포점]** - 위치: 서울 영등포구 영등포로 123, 15층 (영등포역 1번 출구 도보 5분) | URL: [https://www.sparkplus.co.kr/locations/yeongdeungpo](https://www.sparkplus.co.kr/locations/yeongdeungpo)\n   - 모던한 인테리어와 다양한 편의 시설을 갖춘 사무실을 제공하며, 법인 등록 "
+      }
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "engine": "Gemini",
+    "settings": {
+      "model": "gemini-2.5-flash",
+      "max_output_tokens": 600,
+      "thinking_budget": 0
+    },
+    "rate": 0,
+    "mention_rate": 0,
+    "citation_rate": 0,
+    "mentioned": 0,
+    "cited": 0,
+    "total": 0,
+    "errors": 10,
+    "areas": {
+      "낙성대": 0,
+      "홍대": 0,
+      "영등포": 0
+    },
+    "areas_mention": {
+      "낙성대": 0,
+      "홍대": 0,
+      "영등포": 0
+    },
+    "areas_citation": {
+      "낙성대": 0,
+      "홍대": 0,
+      "영등포": 0
+    },
+    "detail": {
+      "p1": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p2": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p3": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p4": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p5": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p6": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p7": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p8": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p9": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      },
+      "p10": {
+        "mentioned": false,
+        "rank": null,
+        "competitors": [],
+        "citationType": "미언급",
+        "raw": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}]}}",
+        "error": true
+      }
+    }
   }
 ]
