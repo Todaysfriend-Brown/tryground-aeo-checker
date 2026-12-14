@@ -41,7 +41,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-# 날짜는 항상 한국 시간 기준. GitHub 러너는 UTC라서, 월요일 새벽(KST)에 돌면 UTC로는 아직 일요일이다.
+# 날짜는 항상 한국 시간 기준. GitHub 러너는 UTC라서, 일요일 새벽(KST)에 돌면 UTC로는 아직 토요일이다.
 KST = timezone(timedelta(hours=9))
 
 
@@ -750,7 +750,7 @@ def generate_dashboard(history: list) -> str:
 <body>
 <div class="container">
   <h1>{PROJECT_LABEL} AEO 인용률 대시보드</h1>
-  <div class="subtitle">마지막 업데이트: {last_updated} | 매주 월요일 자동 실행 (GitHub Actions)</div>
+  <div class="subtitle">마지막 업데이트: {last_updated} | 매주 일요일 자동 실행 (GitHub Actions)</div>
   <a class="nav-link" href="matrix.html">📋 프롬프트별 전체 추이표 보기 →</a>
 
   <div class="grid4">{summary_cards}</div>
@@ -1281,12 +1281,12 @@ def run_project(key: str, rebuild_only: bool, date: str, only_engines=None) -> d
 
 
 def done_this_week(histories: list, today: str) -> bool:
-    """모든 프로젝트에 이번 주(월요일~, KST) 세 엔진의 유효 결과가 있으면 True. 자동 실행의 중복 비용 방지용."""
+    """모든 프로젝트에 이번 주(일요일~토요일, KST) 세 엔진의 유효 결과가 있으면 True. 자동 실행의 중복 비용 방지용."""
     day = datetime.strptime(today, "%Y-%m-%d")
-    monday = (day - timedelta(days=day.weekday())).strftime("%Y-%m-%d")
+    sunday = (day - timedelta(days=(day.weekday() + 1) % 7)).strftime("%Y-%m-%d")  # weekday(): 월=0 … 일=6
     engines = {"Claude", "ChatGPT", "Gemini"}
     return bool(histories) and all(
-        engines <= {e["engine"] for e in h if e["date"] >= monday and e.get("total", 0) > 0}
+        engines <= {e["engine"] for e in h if e["date"] >= sunday and e.get("total", 0) > 0}
         for h in histories
     )
 

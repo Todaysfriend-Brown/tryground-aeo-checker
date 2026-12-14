@@ -524,19 +524,19 @@ class GeminiApiVersion(unittest.TestCase):
 
 
 class KstDate(unittest.TestCase):
-    """주간 실행은 월요일 새벽(KST) = UTC 일요일 밤에 돈다. 기록 날짜는 월요일이어야 한다."""
+    """주간 실행은 일요일 새벽(KST) = UTC 토요일 밤에 돈다. 기록 날짜는 일요일이어야 한다."""
 
-    def test_sunday_night_utc_is_monday_in_kst(self):
+    def test_saturday_night_utc_is_sunday_in_kst(self):
         from datetime import datetime as real_dt, timezone
 
         class FakeDatetime(real_dt):
             @classmethod
             def now(cls, tz=None):
-                utc = real_dt(2026, 11, 8, 20, 37, tzinfo=timezone.utc)  # 일요일 20:37 UTC
+                utc = real_dt(2026, 12, 19, 17, 17, tzinfo=timezone.utc)  # 토요일 17:17 UTC
                 return utc.astimezone(tz) if tz else utc.replace(tzinfo=None)
 
         with mock.patch.object(ac, "datetime", FakeDatetime):
-            self.assertEqual(ac.today_kst(), "2026-11-09")  # 월요일
+            self.assertEqual(ac.today_kst(), "2026-12-20")  # 일요일
 
     def test_weekly_cron_lands_before_9am_kst(self):
         wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "aeo-check.yml").read_text(encoding="utf-8")
@@ -544,8 +544,8 @@ class KstDate(unittest.TestCase):
         minute, hour, _, _, dow = re.search(r"cron: '([^']+)'", wf).group(1).split()
         kst_hour = (int(hour) + 9) % 24
         kst_dow = (int(dow) + (int(hour) + 9) // 24) % 7
-        self.assertEqual(kst_dow, 1, "KST 기준 월요일에 시작해야 함")
-        self.assertLessEqual(kst_hour, 6, "지연(3~4시간)을 감안해 KST 06시 이전에 시작해야 9시 전에 결과가 옴")
+        self.assertEqual(kst_dow, 0, "KST 기준 일요일에 시작해야 함")
+        self.assertLessEqual(kst_hour, 3, "지연(최대 5시간 30분)을 감안해 KST 03시 이전에 시작해야 9시 전에 결과가 옴")
 
 
 class WeeklyDuplicateGuard(unittest.TestCase):
@@ -557,6 +557,12 @@ class WeeklyDuplicateGuard(unittest.TestCase):
     def test_skips_when_all_projects_have_this_week(self):
         h = self.history("2026-11-30")
         self.assertTrue(ac.done_this_week([h, h], "2026-12-02"))
+
+    def test_week_starts_on_sunday(self):
+        """월요일에 돌린 결과가 있어도 다음 일요일 예약 실행은 건너뛰면 안 된다"""
+        monday_result = self.history("2026-12-14")
+        self.assertFalse(ac.done_this_week([monday_result], "2026-12-20"))   # 다음 일요일
+        self.assertTrue(ac.done_this_week([self.history("2026-12-20")], "2026-12-21"))  # 일요일 결과는 그 주 월요일에도 유효
 
     def test_runs_when_only_last_week(self):
         self.assertFalse(ac.done_this_week([self.history("2026-11-23")], "2026-11-30"))
