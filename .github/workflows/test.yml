@@ -26,5 +26,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      # Gemini 호출 설정을 확인하는 테스트가 라이브러리를 import한다. 버전은 aeo-check.yml과 같게 유지.
+      - name: 패키지 설치
+        run: pip install "google-genai>=2.34,<3"
+
       - name: 코드·데이터 자동 검증
         run: python -m unittest discover -s tests -v
