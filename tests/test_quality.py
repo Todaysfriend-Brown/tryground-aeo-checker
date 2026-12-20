@@ -594,5 +594,50 @@ class EngineFilter(unittest.TestCase):
         self.assertEqual(calls, ["Gemini"])
 
 
+class SpaceupDomainAndSources(unittest.TestCase):
+    def setUp(self):
+        ac.load_project("spaceup")
+
+    def tearDown(self):
+        ac.load_project("tryground")
+
+    def test_own_domain_is_citation(self):
+        r = ac.parse_result("1. **스페이스업** - 특징: 예약 | URL: https://www.space-up.co.kr/")
+        self.assertEqual(r["citationType"], "홈페이지 링크")
+
+    def test_wrong_domain_is_flagged_not_citation(self):
+        for url in ("https://spaceup.kr/", "https://www.spaceup.co.kr/"):
+            r = ac.parse_result(f"1. **스페이스업** - 특징: 예약 | URL: [{url}]({url})")
+            self.assertTrue(r["mentioned"])
+            self.assertEqual(r["citationType"], "다른 도메인 언급")
+            self.assertNotIn(r["citationType"], ac.LINK_CITATION_TYPES)
+
+    def test_redirect_url_and_no_url_stay_text_only(self):
+        r = ac.parse_result("1. **스페이스업** - 특징: 예약 | URL: https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc")
+        self.assertEqual(r["citationType"], "텍스트만 언급")
+        self.assertEqual(ac.parse_result("1. **스페이스업** - 특징: 예약")["citationType"], "텍스트만 언급")
+
+    def test_gemini_source_domain_counts_as_citation(self):
+        text = "1. **스페이스업** - 특징: 예약 | URL: [공식 웹사이트 참고]" + ac.SOURCES_MARKER + " space-up.co.kr, onvi.kr"
+        r = ac.parse_result(text)
+        self.assertEqual(r["citationType"], "홈페이지 링크")
+        self.assertEqual(r["raw"], text)   # 원문(본문+출처)이 그대로 보존돼야 재계산 검증이 맞는다
+
+    def test_brand_in_sources_only_is_not_a_mention(self):
+        text = "1. **공간히어로** - 특징: 예약" + ac.SOURCES_MARKER + " space-up.co.kr"
+        self.assertFalse(ac.parse_result(text)["mentioned"])
+
+    def test_competitor_blog_in_sources_is_not_blog_citation(self):
+        text = "1. **스페이스업** - 특징: 예약 | URL: https://spaceup.kr/" + ac.SOURCES_MARKER + " blog.naver.com"
+        self.assertEqual(ac.parse_result(text)["citationType"], "다른 도메인 언급")
+
+    def test_gemini_sources_extraction(self):
+        web = lambda t: mock.Mock(web=mock.Mock(title=t))
+        resp = mock.Mock(candidates=[mock.Mock(grounding_metadata=mock.Mock(grounding_chunks=[web("a.kr"), web("b.kr"), web("a.kr")]))])
+        self.assertEqual(ac.gemini_sources(resp), ["a.kr", "b.kr"])
+        self.assertEqual(ac.gemini_sources(mock.Mock(candidates=[])), [])
+        self.assertEqual(ac.gemini_sources(object()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

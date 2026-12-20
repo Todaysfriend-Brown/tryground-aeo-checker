@@ -180,8 +180,33 @@ def has_brand(text: str) -> bool:
     return False
 
 
+SOURCES_MARKER = "\n\n[검색 출처]"   # call_gemini가 답변 뒤에 붙이는 검색 근거 도메인 목록 (본문과 구분해 멘션 판정에서는 제외)
+URL_RE = re.compile(r"https?://[^\s\)\]>]+")
+REDIRECT_HOSTS = ("vertexaisearch.cloud.google.com",)   # Gemini 검색 근거 리다이렉트 — 실제 도메인을 알 수 없으므로 '다른 도메인'으로 보지 않음
+
+
+def split_sources(text: str):
+    """답변 본문과 검색 출처 목록을 나눈다. 출처가 없으면 (text, "")."""
+    body, _, sources = text.partition(SOURCES_MARKER)
+    return body, sources
+
+
+def mentions_other_domain(body: str) -> bool:
+    """브랜드가 언급된 줄에 우리 도메인이 아닌 URL이 붙어 있나 (예: 스페이스업 + spaceup.kr).
+    우리 도메인 규칙(LINK_RULES)에 걸리는 경우는 호출 전에 이미 인용으로 분류되므로 여기선 신경 쓰지 않는다."""
+    for line in body.split("\n"):
+        if has_brand(line):
+            for url in URL_RE.findall(line):
+                if not any(h in url for h in REDIRECT_HOSTS):
+                    return True
+    return False
+
+
 def parse_result(text: str) -> dict:
-    lower = text.lower()
+    body, sources = split_sources(text)
+    lower = text.lower()            # 우리 도메인 확인은 본문 + 검색 출처 전체에서
+    body_lower = body.lower()       # 블로그 확인은 본문만 (출처에는 경쟁사 블로그가 섞여 있을 수 있음)
+    text = body                     # 멘션·순위·경쟁사는 본문 기준
     mentioned = has_brand(text)
 
     rank = None
@@ -209,15 +234,17 @@ def parse_result(text: str) -> dict:
                 cite_type = label
                 break
         else:
-            if "blog.naver" in lower or "블로그" in lower:
+            if "blog.naver" in body_lower or "블로그" in body_lower:
                 cite_type = "블로그 링크"
+            elif mentions_other_domain(body):
+                cite_type = "다른 도메인 언급"   # 이름은 나왔는데 주소가 우리 것이 아님 (AI가 도메인을 잘못 알고 있는 신호)
 
     return {
         "mentioned": mentioned,
         "rank": rank,
         "competitors": competitors[:5],
         "citationType": cite_type,
-        "raw": text,
+        "raw": body + (SOURCES_MARKER + sources if sources else ""),
     }
 
 
@@ -270,7 +297,21 @@ def call_gemini(question: str) -> str:
         contents=question,
         config=config,
     )
-    return response.text or ""
+    text = response.text or ""
+    sources = gemini_sources(response)
+    if text and sources:
+        text += f"{SOURCES_MARKER} " + ", ".join(sources)
+    return text
+
+
+def gemini_sources(response) -> list:
+    """Gemini 검색 근거(grounding_metadata)에서 출처 도메인(title) 목록을 뽑는다. 본문에는 URL이 안 나오는 경우가 많아
+    우리 사이트가 실제로 출처로 쓰였는지는 여기서만 알 수 있다. 근거가 없거나 형식이 달라도 조용히 빈 목록."""
+    try:
+        chunks = response.candidates[0].grounding_metadata.grounding_chunks or []
+        return list(dict.fromkeys(c.web.title for c in chunks if c.web and c.web.title))
+    except Exception:
+        return []
 
 
 def call_claude(question: str) -> str:
