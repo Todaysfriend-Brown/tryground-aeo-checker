@@ -1,0 +1,136 @@
+{
+  "project": "spaceup",
+  "date": "2026-12-22",
+  "settings": {
+    "ChatGPT": {
+      "model": "gpt-4o-mini",
+      "max_output_tokens": 600,
+      "max_searches": 5
+    },
+    "Gemini": {
+      "model": "gemini-2.5-flash",
+      "max_output_tokens": 600,
+      "thinking_budget": 0
+    },
+    "Claude": {
+      "model": "claude-haiku-4-5-20251001",
+      "max_output_tokens": 600,
+      "max_searches": 2
+    }
+  },
+  "results": [
+    {
+      "engine": "Claude",
+      "question": "스페이스업은 어떤 서비스야?",
+      "raw": "스페이스업(SpaceUp)이 정확히 어떤 서비스인지 확인해드리겠습니다.\n검색 결과에서 여러 가지 \"SpaceUp\"을 찾았는데, 종류가 다양합니다. 어떤 SpaceUp을 말씀하시는지에 따라 다릅니다:\n\n1. **중국의 부동산 자산관리 플랫폼**: \nSpaceUp은 만물운(HK2602) 산하 부동산 자산관리 플랫폼으로, 임차료 관리, 계약 재무, 신용 준수 등을 다루는 SaaS 클라우드 서비스와 프라이빗 배포를 제공하며, 7000개 이상의 건물과 5,200만㎡의 공간을 서비스 중입니다\n. (https://www.spaceup.com.cn/about_us)\n\n2. **AI 워크플로우 아키텍처 도구**: \nSpaceUp은 복잡한 AI 아이디어를 깔끔한 프로덕션 준비 아키텍처로 변환하며, 에이전트, 도구, 메모리, 가드레일, 평가 등을 포함합니다\n. (https://spaceup.app/)\n\n3. **수술 훈련 센터**: \nSpaceUp은 학생과 주민을 위한 몰입형, 고충실도 해부학적 환경을 제공하여 위험 없는 디지털 공간에서 깊은 구조적 이해와 고급 기술 습득을 가능하게 합니다\n. (https://www.upsurgeon.com/spaceup-surgical-training-center/)\n\n4. **스페이스 탐사 행사**: \nSpaceUp은 개방형 우주 탐사 행사\n입니다. (https://en.wikipedia.org/wiki/SpaceUp)\n\n**어떤 SpaceUp 서비스",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [
+        "https://en.wikipedia.org/wiki/SpaceUp",
+        "https://spaceup.app/",
+        "https://www.spaceup.com.cn/about_us",
+        "https://www.upsurgeon.com/spaceup-surgical-training-center/"
+      ],
+      "says_unknown": false
+    },
+    {
+      "engine": "Claude",
+      "question": "스페이스업 공간대여 예약 관리 서비스 공식 홈페이지 주소가 뭐야?",
+      "raw": "웹검색으로 스페이스업 공간대여 예약 관리 서비스의 공식 홈페이지를 찾아드리겠습니다.\n검색 결과에서 \"스페이스업\"이라는 명확한 서비스를 찾지 못했습니다. 대신 유사한 공간대여 예약 관리 서비스들이 나왔습니다:\n\n1. **스페이스클라우드** (https://www.spacecloud.kr/) - 공간대여 플랫폼 및 예약 관리 서비스\n2. **공집사** (https://gongjipsa.com/) - 공간대여 자동화 솔루션 및 예약 관리\n3. **공간더하기** (http://www.spaceplus.co.kr/) - 회의실, 세미나실, 오피스 등 공간 예약 서비스\n\n혹시 위의 서비스 중 하나를 찾던 것인지, 아니면 다른 이름의 서비스인지 확인해 주실 수 있을까요? \"스페이스업\"에 대해 더 구체적인 정보를 알려주시면 더 정확하게 찾아드릴 수 있습니다.",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "Claude",
+      "question": "스페이스업이랑 공간히어로 차이가 뭐야?",
+      "raw": "스페이스업(SpaceUp)과 공간히어로에 대해 검색해보겠습니다.\n죄송하지만, 검색 결과에서 \"공간히어로\"에 대한 정보를 찾을 수 없었습니다. \n\n검색 결과에서 얻은 \"스페이스업\"의 정보는 여러 가지가 있습니다:\n\n1. **스페이스업(SpaceUp)** - \n우주 탐사 관련 언컨퍼런스(참가자들이 주제, 일정, 구조를 결정하는 형태의 회의)\n\n\n2. **스페이스업 (회사)** - \n막구조 분야의 새로운 기술 개발로 21세기를 선도하는 회사\n\n\n3. **SpaceUp (인테리어 AI 플랫폼)** - \n인테리어 과정을 주거 공간 데이터와 AI 분석을 중심으로 연결하는 플랫폼으로, 평면도 분석부터 인테리어 시뮬레이션, 견적과 시공사 연결까지 제공\n\n\n**공간히어로**에 대해서는 검색 결과에 정보가 없어서 정확하게 설명해드리지 못했습니다. 혹시 \"공간히어로\"의 정확한 명칭이나 맥락을 더 알려주실 수 있으신가요? 그러면 더 정확한 정보를 찾아드릴 수 있을 것 같습니다.",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": true
+    },
+    {
+      "engine": "Claude",
+      "question": "공간비서는 지금 어떤 서비스로 바뀌었어?",
+      "raw": "공간비서에 대해 검색해드리겠습니다.\n검색 결과에 따르면, \n'공간비서'는 공간대여 플랫폼 스페이스클라우드의 운영사 앤스페이스에서 출시한 장소 찾는 AI 비서 '스페이스비즈'로 변경되었습니다.\n\n\n\n스페이스비즈는 시간 재고가 있는 예약 플랫폼을 넘어 견적 베이스의 다양한 공간과 기업과 비즈니스 단체 모임을 연결하는 서비스입니다.\n\n\n**주요 정보:**\n- **웹사이트**: https://www.spacebiz.ai/kr/\n- \n플랫폼은 12월 베타 서비스를 마치고 2027년 1월 정식 서비스를 시작합니다.\n\n- \n정식 론칭 이후에는 계약금 결제 시스템을 도입해 예약·결제 전환을 본격화하고, 기업 고객 전담용 장소 섭외와 예약을 전담 대행하는 '컨시어지 에이전트 서비스'도 준비 중입니다.",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "ChatGPT",
+      "question": "스페이스업은 어떤 서비스야?",
+      "raw": "죄송하지만, 현재 제공된 정보로는 '스페이스업'이라는 서비스에 대한 구체적인 내용을 확인할 수 없습니다. 혹시 서비스 이름의 철자나 발음이 다르게 표기되었을 수 있으니, 정확한 이름이나 추가 정보를 알려주시면 더욱 정확한 답변을 드릴 수 있을 것 같습니다.\n\n또한, 유사한 이름의 서비스로는 '스파이스웨어'가 있습니다. 스파이스웨어는 클라우드 기반의 개인정보 보호 서비스를 제공하는 기업으로, 클라우드 데이터 보안 및 개인정보 보호를 위한 다양한 솔루션을 제공합니다. ([shinhanfoundation.or.kr](https://www.shinhanfoundation.or.kr/uploads/pds/%EC%8B%A0%ED%95%9C%20%EC%8A%A4%ED%80%98%EC%96%B4%EB%B8%8C%EB%A6%BF%EC%A7%80%20%EC%9D%B8%EC%B2%9C%201%EA%B8%B0%20%EB%A9%A4%EB%B2%84%EC%82%AC%20%EC%86%8C%EA%B0%9C_1.pdf?utm_source=openai#page=65))\n\n정확한 정보를 위해 서비스의 정확한 이름이나 추가적인 세부 사항을 알려주시면 감사하겠습니다. ",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "ChatGPT",
+      "question": "스페이스업 공간대여 예약 관리 서비스 공식 홈페이지 주소가 뭐야?",
+      "raw": "죄송하지만, 현재 제공된 정보로는 '스페이스업'이라는 공간 대여 예약 관리 서비스의 공식 홈페이지 주소를 정확히 확인할 수 없습니다. 혹시 서비스의 정확한 이름이나 추가적인 정보를 제공해 주시면 더욱 정확한 답변을 드릴 수 있을 것 같습니다. ",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "ChatGPT",
+      "question": "스페이스업이랑 공간히어로 차이가 뭐야?",
+      "raw": "죄송하지만, 현재 제공된 정보로는 '스페이스업'과 '공간히어로'에 대한 구체적인 비교를 할 수 없습니다. 두 서비스에 대한 자세한 정보를 확인하시려면 각 공식 웹사이트나 관련 자료를 참고하시기를 권장드립니다. ",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "ChatGPT",
+      "question": "공간비서는 지금 어떤 서비스로 바뀌었어?",
+      "raw": "죄송하지만, 현재 제공된 정보로는 '공간비서'라는 서비스가 어떤 서비스로 변경되었는지 확인할 수 없습니다. '공간비서'에 대한 더 자세한 정보를 제공해 주시면, 보다 정확한 답변을 드릴 수 있을 것 같습니다. ",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "Gemini",
+      "question": "스페이스업은 어떤 서비스야?",
+      "raw": "**스페이스업(SPACE UP)**은 파티룸, 연습실, 스터디룸, 촬영 스튜디오 등 **공간대여 업체를 위한 예약·정산 및 운영 관리 통합 시스템(SaaS) 서비스**입니다. \n\n주요 기능과 특징은 다음과 같습니다.\n\n* **예약 플랫폼 통합 관리:** 네이버 예약, 스페이스클라우드, 아워플레이스 등 여러 플랫폼에서 들어오는 예약 일정을 하나의 캘린더로 모아서 보여줍니다. 이를 통해 플랫폼 간 중복 예약(이중 예약)을 자동으로 방지합니다.\n* **운영 자동화:** 고객이 예약 완료 시 이용 안내 문자나 주의사항 등을 자동으로 발송해 주어 반복적인 응대 업무를 줄여줍니다.\n* **통합 정산 및 보증금 관리:** 예약 데이터와 연동하여 결제, 보증금, 정산 내역 등을 한 화면에서 편리하게 관리할 수 있도록 돕습니다.\n* **룸 단위 및 통대관 동시 판매:** 공간을 쪼개서(룸 단위) 빌려주거나 전체를 빌려주는(통대관) 복잡한 예약 형태를 시스템적으로 겹치지 않게 동시에 처리할 수 있습니다.\n\n실제 공간대여 사업을 운영하는 운영자가 직접 공간 관리를 효율화하기 위해 만든 서비스로, 여러 채널을 운영하며 예약 관리와 고객 응대에 드는 시간과 번거로움을 줄이고자 하는 공간 임대 사업자들에게 주로 활용됩니다.\n\n[검색 출처] space-up.co.kr, linktr.ee, kakao.com",
+      "brand_mentioned": true,
+      "own_domain_found": true,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "Gemini",
+      "question": "스페이스업 공간대여 예약 관리 서비스 공식 홈페이지 주소가 뭐야?",
+      "raw": "공간대여 예약·정산 관리 시스템인 **스페이스업(Space Up)**의 공식 홈페이지 주소는 다음과 같습니다:\n\n* **공식 홈페이지:** [https://www.space-up.co.kr](https://www.space-up.co.kr)\n\n[검색 출처] space-up.co.kr",
+      "brand_mentioned": true,
+      "own_domain_found": true,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "Gemini",
+      "question": "스페이스업이랑 공간히어로 차이가 뭐야?",
+      "raw": "**스페이스업(Space Up)**과 **공간히어로**는 둘 다 파티룸, 연습실, 스튜디오, 회의실 같은 **공간대여 업자(호스트)들을 위한 예약 및 운영 관리 솔루션(B2B SaaS)**이라는 점에서 본질적으로 비슷한 목적을 가진 서비스입니다. \n\n두 서비스의 차이점과 공통점을 정리해 드리면 다음과 같습니다.\n\n### 1. 공통점 (무엇을 하는 서비스인가?)\n* **멀티채널 예약 통합:** 네이버 예약, 스페이스클라우드, 아워플레이스 등 여러 플랫폼에 분산되어 있는 예약을 하나의 통합 캘린더로 모아줍니다.\n* **중복 예약 방지:** 한 채널에서 예약이 들어오면 다른 채널의 해당 시간대를 실시간으로 막아주어 중복 예약을 방지합니다.\n* **운영 자동화:** 이용 안내 문자(알림톡) 자동 발송, 정산 관리, 무인 출입을 위한 안심 링크(스마트 도어락 연동 등) 생성 같은 반복 업무를 자동화해 줍니다.\n\n---\n\n### 2. 차이점 (어떤 차이가 있는가?)\n두 서비스 모두 공간 운영의 효율화를 돕는다는 핵심 기능은 유사하지만, 상세 기능과 UI, 강조하는 포인트에서 미세한 차이가 있습니다.\n\n* **개발 배경 및 타겟 디테일:**\n  * **스페이스업:** 실제 공간대여 운영자들이 직접 만든 시스템을 표방하며, 직거래 예약, 청소 일정 관리뿐만 아니라 PRO 등급 등을 통해 결제 링크 및 보증금 환불 관리 같은 정산 디테일에 강점을 둡니다.\n  * **공간히어로:** \"무인운영을 무인답게\"라는 슬로건을 내걸고, 다중 플랫폼 예약 연동 및 무인 매장 관리에 필요한 알림톡 발송, 매출 분석 대시보드 등을 직관적으로 제공하는 데 초점을 맞추고 있습니다.\n\n* **지원 채널 및 부가 기능:**\n  * 지원하는 연동 플랫폼(네이버 예약, 스페이스클라우드 등)의 범위나 세부 요금제, UI 디자인에서 차이가 있으므로, 본인이 운영하거나 관리하려는 공간의 특성(예: 파티룸인지, 무인 스튜디오인지 등)에 따라 더 손에 익고 편\n\n[검색 출처] gongganhero.com, linktr.ee, google.com, space-up.co.kr",
+      "brand_mentioned": true,
+      "own_domain_found": true,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    },
+    {
+      "engine": "Gemini",
+      "question": "공간비서는 지금 어떤 서비스로 바뀌었어?",
+      "raw": "질문해주신 **'공간비서'** 서비스는 대중적으로 널리 알려진 상용 플랫폼이라기보다는, 특정 기업이나 공공기관, 스마트홈/IoT, 혹은 특정 솔루션(예: 공유오피스 관리, AI 공간 제어 등) 맥락에서 사내 명칭이나 프로젝트명으로 주로 사용되는 단어입니다. \n\n만약 질문하신 내용이 특정 서비스의 리브랜딩이나 명칭 변경을 뜻하는 것이라면, 현재 대중에게 널리 쓰이는 AI 비서나 에이전트 서비스 시장에서는 **'공간비서'라는 고유명사로 불리던 서비스가 대기업이나 빅테크의 AI 에이전트(예: 오픈AI의 '닷츠', 메타의 '뮤즈', 국내의 '피클' 등)** 또는 스마트홈·AIoT(지능형 사물인터넷) 기반의 공간 제어 시스템 형태로 고도화·통합되는 추세에 있습니다.\n\n혹시 특정 기업(예: 특정 프롭테크, 지자체, 스마트홈 관련 기업)에서 제공하던 구체적인 앱이나 플랫폼 이름이라면, 해당 서비스의 정확한 운영 주체나 브랜드명을 함께 알려주시면 더욱 정확한 변경 정보를 확인해 드릴 수 있습니다.\n\n[검색 출처] hankyung.com, chosun.com, thelec.kr",
+      "brand_mentioned": true,
+      "own_domain_found": false,
+      "wrong_domain_urls": [],
+      "says_unknown": false
+    }
+  ]
+}
