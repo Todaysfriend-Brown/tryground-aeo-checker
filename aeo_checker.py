@@ -1332,6 +1332,69 @@ def done_this_week(histories: list, today: str) -> bool:
     )
 
 
+# ── 브랜드 직접 질문 진단 (정기 측정과 별개, 기록에 섞이지 않음) ──
+# 정기 질문은 브랜드를 안 묻는 일반 질문이라 0이 계속될 때 '아예 모르는 것'인지 '일반 질문에서만 안 뜨는 것'인지 구분이 안 된다.
+# 브랜드를 직접 물어 엔진이 서비스를 아는지, 공식 주소를 맞게 말하는지 한 번 확인하는 용도.
+BRAND_PROBES = {
+    "spaceup": [
+        "스페이스업은 어떤 서비스야?",
+        "스페이스업 공간대여 예약 관리 서비스 공식 홈페이지 주소가 뭐야?",
+        "스페이스업이랑 공간히어로 차이가 뭐야?",
+        "공간비서는 지금 어떤 서비스로 바뀌었어?",
+    ],
+    "tryground": [
+        "트라이그라운드는 어떤 회사야?",
+        "트라이그라운드 공유오피스 공식 홈페이지 주소가 뭐야?",
+    ],
+}
+PROBE_SYSTEM_PROMPT = "웹검색을 사용해 정확한 최신 정보로 답해주세요. 근거가 된 웹사이트 주소(URL)를 함께 알려주세요. 확실하지 않거나 모르는 서비스면 모른다고 솔직히 답해주세요."
+
+
+def analyze_probe_answer(text: str) -> dict:
+    """브랜드 직접 질문 답변 분석: 브랜드를 아는 듯한지, 우리 도메인이 나왔는지, 비슷하지만 틀린 주소가 나왔는지."""
+    body, sources = split_sources(text)
+    full = text.lower()
+    own = [s for s, _ in LINK_RULES if s in full]
+    token = re.sub(r"[^a-z]", "", (LINK_RULES[0][0].split(".")[0] if LINK_RULES else "")) or "zzzz"
+    urls = URL_RE.findall(body)
+    wrong = sorted({u for u in urls if token in re.sub(r"[^a-z]", "", u.lower()) and not any(s in u.lower() for s, _ in LINK_RULES)})
+    return {
+        "brand_mentioned": has_brand(body),
+        "own_domain_found": bool(own),
+        "wrong_domain_urls": wrong,
+        "says_unknown": any(k in body for k in ("찾을 수 없", "알 수 없", "확인되지 않", "정보가 없", "알려진 바", "모르")),
+    }
+
+
+def run_brand_probe(key: str) -> dict:
+    load_project(key)
+    global SYSTEM_PROMPT
+    original = SYSTEM_PROMPT
+    SYSTEM_PROMPT = PROBE_SYSTEM_PROMPT
+    results = []
+    try:
+        for engine, api_key in [("Claude", "anthropic"), ("ChatGPT", "openai"), ("Gemini", "gemini")]:
+            if not API_KEYS.get(api_key):
+                print(f"⚠ {engine} API 키가 없어 건너뜁니다.")
+                continue
+            for q in BRAND_PROBES[key]:
+                try:
+                    text = call_with_retry(engine, q)
+                    row = {"engine": engine, "question": q, "raw": text, **analyze_probe_answer(text)}
+                except Exception as e:
+                    row = {"engine": engine, "question": q, "error": str(e)[:300]}
+                results.append(row)
+                print(f"[{engine}] {q} → " + (row.get("error") and "오류" or f"브랜드 {row['brand_mentioned']} · 우리 도메인 {row['own_domain_found']} · 틀린 주소 {row['wrong_domain_urls']}"), flush=True)
+    finally:
+        SYSTEM_PROMPT = original
+    out = Path("diagnostics")
+    out.mkdir(exist_ok=True)
+    path = out / f"brand_probe_{key}_{today_kst()}.json"
+    path.write_text(json.dumps({"project": key, "date": today_kst(), "settings": CALL_SETTINGS, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n✅ 진단 결과 저장: {path}")
+    return {"path": str(path), "results": results}
+
+
 def main():
     """기본: PROJECTS 전체를 순서대로 실행. `--project=spaceup` 또는 `--project=tryground,spaceup`으로 골라서 실행할 수 있다."""
     rebuild_only = "--rebuild-only" in sys.argv
@@ -1457,6 +1520,13 @@ def print_slack_payload() -> None:
 
 
 if __name__ == "__main__":
+    probe = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--brand-probe=")]
+    if probe:
+        if probe[0] not in BRAND_PROBES:
+            print(f"❌ 알 수 없는 프로젝트: {probe[0]} (가능: {list(BRAND_PROBES)})")
+            sys.exit(2)
+        run_brand_probe(probe[0])
+        sys.exit(0)
     if "--done-this-week" in sys.argv:   # 종료 코드 0 = 이미 있음, 1 = 실행 필요
         paths = [Path(p["output_dir"]) / "history.json" for p in PROJECTS.values()]
         done = done_this_week([json.loads(h.read_text(encoding="utf-8")) if h.exists() else [] for h in paths], today_kst())

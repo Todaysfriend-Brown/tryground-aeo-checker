@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: ''
+      brand_probe:
+        description: '브랜드 직접 질문 진단 (spaceup 또는 tryground). 정기 기록·Slack과 무관, 결과는 diagnostics/ 폴더에 저장'
+        required: false
+        type: string
+        default: ''
       skip_if_done:
         description: '이번 주 결과가 이미 있으면 건너뛰기 (외부 스케줄러는 true로 호출 - 비용 중복 방지)'
         required: false
@@ -65,28 +70,34 @@ jobs:
       - name: AEO 체크 실행
         if: ${{ steps.guard.outputs.skip != 'true' }}
         env:
+          BRAND_PROBE: ${{ inputs.brand_probe }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ENGINES: ${{ inputs.engines }}
         run: |
-          if [ "${{ inputs.rebuild_only }}" = "true" ]; then
+          if [ -n "$BRAND_PROBE" ]; then
+            python aeo_checker.py --brand-probe="$BRAND_PROBE"
+          elif [ "${{ inputs.rebuild_only }}" = "true" ]; then
             python aeo_checker.py --rebuild-only
           else
             python aeo_checker.py ${ENGINES:+--engine="$ENGINES"}
           fi
 
       - name: 결과 커밋 & 푸시
-        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' }}   # 위 단계가 '통계 제외'로 실패(exit 1)해도 이미 저장된 결과는 커밋
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' }}
+        env:
+          BRAND_PROBE: ${{ inputs.brand_probe }}   # 위 단계가 '통계 제외'로 실패(exit 1)해도 이미 저장된 결과는 커밋
         run: |
           git config --global user.name "AEO Bot"
           git config --global user.email "aeo-bot@tryground.co.kr"
-          git add aeo_results/ spaceup_results/   # 프로젝트별 결과 폴더 (aeo_checker.py PROJECTS의 output_dir)
-          git diff --staged --quiet || git commit -m "AEO 체크 결과 업데이트 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git add aeo_results/ spaceup_results/ diagnostics/   # 프로젝트별 결과 폴더 (aeo_checker.py PROJECTS의 output_dir)
+          if [ -n "$BRAND_PROBE" ]; then MSG="브랜드 직접 질문 진단 결과 $(TZ=Asia/Seoul date +%Y-%m-%d)"; else MSG="AEO 체크 결과 업데이트 $(TZ=Asia/Seoul date +%Y-%m-%d)"; fi
+          git diff --staged --quiet || git commit -m "$MSG"
           git push
 
       - name: Slack 알림 전송
-        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' }}   # 위 단계들이 실패해도 결과를 알 수 있도록 항상 시도
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' && inputs.brand_probe == '' }}   # 위 단계들이 실패해도 결과를 알 수 있도록 항상 시도
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |

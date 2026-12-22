@@ -639,5 +639,46 @@ class SpaceupDomainAndSources(unittest.TestCase):
         self.assertEqual(ac.gemini_sources(object()), [])
 
 
+class BrandProbe(unittest.TestCase):
+    def setUp(self):
+        ac.load_project("spaceup")
+
+    def tearDown(self):
+        ac.load_project("tryground")
+
+    def test_detects_correct_domain(self):
+        r = ac.analyze_probe_answer("스페이스업은 예약 관리 서비스입니다. https://www.space-up.co.kr/")
+        self.assertTrue(r["brand_mentioned"] and r["own_domain_found"])
+        self.assertEqual(r["wrong_domain_urls"], [])
+
+    def test_detects_lookalike_wrong_domain(self):
+        r = ac.analyze_probe_answer("스페이스업 공식 사이트는 https://spaceup.kr/ 입니다.")
+        self.assertFalse(r["own_domain_found"])
+        self.assertEqual(r["wrong_domain_urls"], ["https://spaceup.kr/"])
+
+    def test_unknown_brand(self):
+        r = ac.analyze_probe_answer("해당 서비스에 대한 정보를 찾을 수 없습니다.")
+        self.assertFalse(r["brand_mentioned"])
+        self.assertTrue(r["says_unknown"])
+
+    def test_probe_runs_every_question_per_engine_and_restores_prompt(self):
+        before = ac.SYSTEM_PROMPT
+        calls = []
+        cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            try:
+                with mock.patch.object(ac, "call_with_retry", lambda e, q: calls.append((e, q)) or "스페이스업 https://www.space-up.co.kr/ " * 5), \
+                     mock.patch.dict(ac.API_KEYS, {"gemini": "k", "openai": "", "anthropic": ""}), \
+                     contextlib.redirect_stdout(io.StringIO()):
+                    out = ac.run_brand_probe("spaceup")
+                self.assertTrue(Path(out["path"]).exists())
+            finally:
+                os.chdir(cwd)
+        self.assertEqual(len(calls), len(ac.BRAND_PROBES["spaceup"]))
+        self.assertTrue(all(e == "Gemini" for e, _ in calls))
+        self.assertEqual(ac.SYSTEM_PROMPT, before)
+
+
 if __name__ == "__main__":
     unittest.main()
