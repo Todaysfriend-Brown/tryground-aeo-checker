@@ -34,6 +34,7 @@ API 키 발급:
 """
 
 import json
+import math
 import os
 import re
 import sys
@@ -128,6 +129,8 @@ PROJECTS = {
         "area_colors": TRYGROUND_AREA_COLORS,
         "link_rules": TRYGROUND_LINK_RULES,
         "system_prompt": TRYGROUND_SYSTEM_PROMPT,
+        # 정교화(검색 출처 읽기·다른 도메인 분류·노이즈 판정·경쟁 노출)는 켜지 않는다. 2026-12 이전 측정 방식 그대로 두어 추세가 끊기지 않게 함.
+        "refined": False,
     },
     "spaceup": {
         "label": "스페이스업",
@@ -138,6 +141,9 @@ PROJECTS = {
         "area_colors": SPACEUP_AREA_COLORS,
         "link_rules": SPACEUP_LINK_RULES,
         "system_prompt": SPACEUP_SYSTEM_PROMPT,
+        "refined": True,   # 스페이스업만 정교화 적용 (2026-12-26 결정)
+        # 경쟁 노출 TOP에서 뺄 이름: 스페이스업이 예약을 가져오는 채널이라 경쟁 상대가 아니다. 표시에만 영향, 저장 데이터·측정값은 그대로.
+        "competitor_exclude": ["네이버 예약", "스페이스클라우드"],
     },
 }
 
@@ -146,8 +152,10 @@ def load_project(key: str) -> None:
     """활성 프로젝트를 전역 상태(PROMPTS/BRAND_VARIANTS/AREAS/AREA_COLORS/LINK_RULES/SYSTEM_PROMPT)로 바꾼다.
     클래스나 매개변수로 들고 다니지 않고 '보통 모듈 전역'을 그대로 쓰는 이유는, 기존 테스트가
     mock.patch.object(ac, "PROMPTS", ...) 식으로 이미 이 전역들을 직접 덮어쓰고 있어서다."""
-    global PROJECT_KEY, PROJECT_LABEL, OUTPUT_DIR, PROMPTS, BRAND_VARIANTS, AREAS, AREA_COLORS, LINK_RULES, SYSTEM_PROMPT
+    global PROJECT_KEY, PROJECT_LABEL, OUTPUT_DIR, PROMPTS, BRAND_VARIANTS, AREAS, AREA_COLORS, LINK_RULES, SYSTEM_PROMPT, REFINED, COMPETITOR_EXCLUDE
     cfg = PROJECTS[key]
+    REFINED = cfg.get("refined", False)
+    COMPETITOR_EXCLUDE = cfg.get("competitor_exclude", [])
     PROJECT_KEY = key
     PROJECT_LABEL = cfg["label"]
     OUTPUT_DIR = cfg["output_dir"]
@@ -236,7 +244,7 @@ def parse_result(text: str) -> dict:
         else:
             if "blog.naver" in body_lower or "블로그" in body_lower:
                 cite_type = "블로그 링크"
-            elif mentions_other_domain(body):
+            elif REFINED and mentions_other_domain(body):
                 cite_type = "다른 도메인 언급"   # 이름은 나왔는데 주소가 우리 것이 아님 (AI가 도메인을 잘못 알고 있는 신호)
 
     return {
@@ -274,7 +282,7 @@ def call_openai(question: str) -> str:
         input=question,
         max_output_tokens=cfg["max_output_tokens"],   # 업체 리스트 용도로 충분, 출력 폭주 방지
     )
-    return response.output_text or ""
+    return append_sources(response.output_text or "", openai_sources(response))
 
 
 def call_gemini(question: str) -> str:
@@ -297,11 +305,7 @@ def call_gemini(question: str) -> str:
         contents=question,
         config=config,
     )
-    text = response.text or ""
-    sources = gemini_sources(response)
-    if text and sources:
-        text += f"{SOURCES_MARKER} " + ", ".join(sources)
-    return text
+    return append_sources(response.text or "", gemini_sources(response))
 
 
 def gemini_sources(response) -> list:
@@ -310,6 +314,49 @@ def gemini_sources(response) -> list:
     try:
         chunks = response.candidates[0].grounding_metadata.grounding_chunks or []
         return list(dict.fromkeys(c.web.title for c in chunks if c.web and c.web.title))
+    except Exception:
+        return []
+
+
+def domains_from_urls(urls) -> list:
+    """URL 목록 → 중복 없는 도메인 목록 (www. 제거). 형식이 이상한 값은 건너뜀."""
+    out = []
+    for u in urls:
+        try:
+            host = re.sub(r"^www\.", "", re.match(r"https?://([^/\s?#]+)", u).group(1).lower())
+        except (AttributeError, TypeError):
+            continue
+        if host not in out:
+            out.append(host)
+    return out
+
+
+def append_sources(text: str, domains: list) -> str:
+    """검색 출처 도메인을 답변 뒤에 붙인다. 정교화를 켠 프로젝트(REFINED)에서만 — 꺼진 프로젝트는 기존 측정 방식 그대로."""
+    return text + f"{SOURCES_MARKER} " + ", ".join(domains) if REFINED and text and domains else text
+
+
+def openai_sources(response) -> list:
+    """ChatGPT 답변에 붙은 url_citation 주석에서 출처 도메인을 뽑는다. 형식이 달라도 조용히 빈 목록."""
+    try:
+        urls = [a.url for item in response.output if getattr(item, "type", "") == "message"
+                for c in item.content for a in (getattr(c, "annotations", None) or [])
+                if getattr(a, "type", "") == "url_citation"]
+        return domains_from_urls(urls)
+    except Exception:
+        return []
+
+
+def claude_sources(response) -> list:
+    """Claude 답변의 인용(citations)과 웹검색 결과(web_search_tool_result)에서 출처 도메인을 뽑는다."""
+    try:
+        urls = []
+        for b in response.content:
+            if b.type == "text":
+                urls += [c.url for c in (getattr(b, "citations", None) or []) if getattr(c, "url", None)]
+            elif b.type == "web_search_tool_result" and isinstance(b.content, list):
+                urls += [r.url for r in b.content if getattr(r, "url", None)]
+        return domains_from_urls(urls)
     except Exception:
         return []
 
@@ -326,7 +373,7 @@ def call_claude(question: str) -> str:
         messages=[{"role": "user", "content": question}],
     )
     text_blocks = [b.text for b in response.content if b.type == "text"]
-    return "\n".join(text_blocks)
+    return append_sources("\n".join(text_blocks), claude_sources(response))
 
 
 CALL_FN = {"ChatGPT": call_openai, "Gemini": call_gemini, "Claude": call_claude}
@@ -915,6 +962,9 @@ def generate_report_page(date: str, entries_for_date: list) -> str:
             m_txt = c_txt = "–"
             m_color = c_color = "#94a3b8"
             area_boxes = '<div style="grid-column:1/-1;text-align:center;padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;color:#94a3b8">오류·잘림으로 유효 응답이 부족해 통계에서 제외된 실행입니다</div>'
+        comp = competitor_share([entry], top=5) if REFINED else []
+        comp_html = ('<div style="font-size:11px;color:#64748b;margin:-4px 0 12px">경쟁 노출 TOP5 (답변 ' + str(comp[0][2]) + '개 중): '
+                     + " · ".join(f"{n} {c}건" for n, c, _ in comp) + '</div>') if comp else ""
         cards_html += f"""
         <div style="margin-bottom:32px">
           <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;flex-wrap:wrap">
@@ -931,6 +981,7 @@ def generate_report_page(date: str, entries_for_date: list) -> str:
             {error_note}
           </div>
           <div style="font-size:10px;color:#94a3b8;margin:-6px 0 12px">지점별 박스: 멘션률 / 인용률</div>
+          {comp_html}
           <div style="display:grid;grid-template-columns:repeat({len(AREAS)},1fr);gap:8px;margin-bottom:16px">{area_boxes}</div>
           <table style="width:100%;border-collapse:collapse;font-size:13px">
             <thead><tr style="border-bottom:2px solid #e2e8f0;background:#f8fafc">
@@ -1440,6 +1491,66 @@ def main():
 # Slack 알림 (GitHub Actions 실행 뒤 결과 전송용)
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+DEFAULT_FLIP_RATE = 0.15   # 데이터가 부족할 때 쓰는 '같은 질문의 멘션 여부가 전주와 달라지는 비율' (2026-12 실측: 13~17%)
+
+
+def flip_rate(history: list) -> float:
+    """같은 엔진·같은 질문이 연속 두 실행 사이에 멘션 여부가 바뀐 비율. 아무 변화가 없어도 생기는 '측정 노이즈'의 크기."""
+    flips = pairs = 0
+    for eng in ENGINES:
+        runs = sorted((e for e in history if e["engine"] == eng and e.get("total", 0) > 0), key=lambda e: e["date"])
+        for a, b in zip(runs, runs[1:]):
+            for pid, r in a.get("detail", {}).items():
+                o = b.get("detail", {}).get(pid)
+                if o and not is_error_result(r) and not is_error_result(o):
+                    pairs += 1
+                    flips += r["mentioned"] != o["mentioned"]
+    return flips / pairs if pairs >= 30 else DEFAULT_FLIP_RATE
+
+
+def noise_threshold(n: int, rate: float) -> int:
+    """질문 n개에서 우연만으로 생기는 '멘션 개수 순변화'의 95% 상한(개). 이보다 크게 바뀌어야 진짜 변화로 본다. 최소 2개."""
+    return max(2, math.ceil(1.96 * math.sqrt(n * rate)))
+
+
+def change_verdict(history: list, engine: str, date: str):
+    """직전 유효 실행 대비 멘션률 변화가 노이즈 범위를 넘었는지. 비교할 데이터가 없으면 None."""
+    cur = next((e for e in history if e["engine"] == engine and e["date"] == date and e.get("total", 0) > 0), None)
+    prev = max((e for e in history if e["engine"] == engine and e["date"] < date and e.get("total", 0) > 0),
+               key=lambda e: e["date"], default=None)
+    if not cur or not prev:
+        return None
+    delta = cur["mention_rate"] - prev["mention_rate"]
+    limit_q = noise_threshold(cur["total"], flip_rate(history))
+    significant = abs(delta) / 100 * cur["total"] >= limit_q - 1e-9
+    arrow = "상승" if delta > 0 else "하락"
+    label = f"전주 대비 {delta:+.0f}%p · " + (f"유의미한 {arrow}" if significant else "노이즈 범위 (변화 없음으로 봄)")
+    return {"delta": delta, "significant": significant, "limit_q": limit_q, "label": label}
+
+
+def _norm_competitor(name: str) -> str:
+    return re.sub(r"\s+", "", re.sub(r"[\(（].*?[\)）]", "", name)).lower()
+
+
+def competitor_share(entries: list, top: int = 5, exclude=None) -> list:
+    """주어진 실행들(엔진별 기록)의 모든 유효 답변에서 경쟁 서비스가 몇 개 답변에 등장했는지. [(이름, 답변수, 전체 유효 답변수), ...]
+    exclude에 든 이름(채널 등 경쟁이 아닌 것)은 집계에서 뺀다. 지정이 없으면 현재 프로젝트의 competitor_exclude."""
+    skip = {_norm_competitor(x) for x in (COMPETITOR_EXCLUDE if exclude is None else exclude)}
+    counts, names, total = {}, {}, 0
+    for e in entries:
+        for r in e.get("detail", {}).values():
+            if is_error_result(r):
+                continue
+            total += 1
+            for key in {_norm_competitor(c) for c in r.get("competitors", []) if _norm_competitor(c)} - skip:
+                counts[key] = counts.get(key, 0) + 1
+            for c in r.get("competitors", []):
+                if _norm_competitor(c) not in skip:
+                    names.setdefault(_norm_competitor(c), c.strip())
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
+    return [(names[k], n, total) for k, n in ranked]
+
+
 def build_slack_payload(date: str, mode: str, projects: list) -> dict:
     """실행 요약을 Slack Block Kit 메시지로 변환한다. projects는 [{"label", "output_dir", "history", "warnings", "problems"}, ...].
     Webhook 전송은 워크플로의 curl이 담당하고, 이 함수는 payload dict만 만든다(파일·네트워크 I/O 없음 → 테스트 용이)."""
@@ -1460,12 +1571,18 @@ def build_slack_payload(date: str, mode: str, projects: list) -> dict:
                 fields.append({"type": "mrkdwn", "text": f"*{eng}*\n:warning: 전부 오류·잘림으로 제외됨"})
             else:
                 err_note = f" · 오류 {e['errors']}건 제외" if e.get("errors") else ""
+                verdict = change_verdict(proj.get("history", []), eng, date) if proj.get("refined") else None
+                verdict_note = f"\n_{verdict['label']}_" if verdict else ""
                 fields.append({
                     "type": "mrkdwn",
-                    "text": f"*{eng}*\n멘션 {e['mention_rate']:.0f}% · 인용 {e['citation_rate']:.0f}% ({e['mentioned']}/{e['total']}){err_note}",
+                    "text": f"*{eng}*\n멘션 {e['mention_rate']:.0f}% · 인용 {e['citation_rate']:.0f}% ({e['mentioned']}/{e['total']}){err_note}{verdict_note}",
                 })
         blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": f"*{proj['label']}*"}})
         blocks.append({"type": "section", "fields": fields})
+        comp = competitor_share([e for e in todays.values() if e.get("total", 0) > 0], top=3, exclude=proj.get("competitor_exclude", [])) if proj.get("refined") else []
+        if comp:
+            line = " · ".join(f"{n} {c}건" for n, c, _ in comp)
+            blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": f"경쟁 노출 TOP3 (유효 답변 {comp[0][2]}개 중): {line}"}]})
         if proj.get("problems"):
             any_problem = True
             text = "\n".join(f"• {p}" for p in proj["problems"])
@@ -1511,6 +1628,8 @@ def print_slack_payload() -> None:
         hp = Path(out) / "history.json"
         projects.append({
             "label": p.get("label", key),
+            "refined": PROJECTS.get(key, {}).get("refined", False),
+            "competitor_exclude": PROJECTS.get(key, {}).get("competitor_exclude", []),
             "output_dir": out,
             "history": json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else [],
             "warnings": p.get("warnings", []),

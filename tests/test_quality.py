@@ -680,5 +680,143 @@ class BrandProbe(unittest.TestCase):
         self.assertEqual(ac.SYSTEM_PROMPT, before)
 
 
+class SourceExtraction(unittest.TestCase):
+    def setUp(self):
+        ac.load_project("spaceup")   # 출처 붙이기는 정교화를 켠 프로젝트에서만 동작
+
+    def tearDown(self):
+        ac.load_project("tryground")
+
+    def test_domains_from_urls(self):
+        self.assertEqual(ac.domains_from_urls(["https://www.a.kr/x?y=1", "http://b.com", "https://a.kr/z", "not a url", None]), ["a.kr", "b.com"])
+
+    def test_append_sources(self):
+        self.assertEqual(ac.append_sources("본문", ["a.kr", "b.com"]), "본문" + ac.SOURCES_MARKER + " a.kr, b.com")
+        self.assertEqual(ac.append_sources("본문", []), "본문")
+        self.assertEqual(ac.append_sources("", ["a.kr"]), "")
+
+    def test_openai_sources(self):
+        ann = lambda t, u: mock.Mock(type=t, url=u)
+        msg = mock.Mock(type="message", content=[mock.Mock(annotations=[ann("url_citation", "https://www.space-up.co.kr/a"), ann("file_citation", "x")])])
+        resp = mock.Mock(output=[mock.Mock(type="web_search_call"), msg])
+        self.assertEqual(ac.openai_sources(resp), ["space-up.co.kr"])
+        self.assertEqual(ac.openai_sources(object()), [])
+
+    def test_claude_sources(self):
+        text = mock.Mock(type="text", citations=[mock.Mock(url="https://onvi.kr/p")])
+        result = mock.Mock(type="web_search_tool_result", content=[mock.Mock(url="https://www.space-up.co.kr/"), mock.Mock(url="https://onvi.kr/q")])
+        errored = mock.Mock(type="web_search_tool_result", content=mock.Mock())   # 에러 객체(리스트 아님)는 무시
+        self.assertEqual(ac.claude_sources(mock.Mock(content=[text, result, errored])), ["onvi.kr", "space-up.co.kr"])
+        self.assertEqual(ac.claude_sources(object()), [])
+
+
+class NoiseVerdict(unittest.TestCase):
+    def entry(self, date, mentioned, total=10, engine="Claude", flips=None):
+        detail = {f"p{i}": {"mentioned": i < mentioned, "raw": "x" * 200, "citationType": "미언급"} for i in range(total)}
+        return {"date": date, "engine": engine, "total": total, "errors": 0, "mentioned": mentioned,
+                "mention_rate": mentioned / total * 100 if total else 0, "citation_rate": 0, "detail": detail}
+
+    def test_threshold_grows_with_noise_and_has_floor(self):
+        self.assertEqual(ac.noise_threshold(10, 0.0), 2)
+        self.assertEqual(ac.noise_threshold(10, 0.17), 3)
+        self.assertGreater(ac.noise_threshold(40, 0.17), ac.noise_threshold(10, 0.17))
+
+    def test_small_change_is_noise_large_change_is_significant(self):
+        h = [self.entry("2026-12-13", 4), self.entry("2026-12-20", 5)]
+        v = ac.change_verdict(h, "Claude", "2026-12-20")
+        self.assertFalse(v["significant"])
+        self.assertIn("노이즈", v["label"])
+        h = [self.entry("2026-12-13", 2), self.entry("2026-12-20", 7)]
+        v = ac.change_verdict(h, "Claude", "2026-12-20")
+        self.assertTrue(v["significant"])
+        self.assertIn("유의미한 상승", v["label"])
+
+    def test_no_previous_run_or_all_errors_gives_none(self):
+        self.assertIsNone(ac.change_verdict([self.entry("2026-12-20", 3)], "Claude", "2026-12-20"))
+        h = [self.entry("2026-12-13", 3, total=0), self.entry("2026-12-20", 3)]
+        self.assertIsNone(ac.change_verdict(h, "Claude", "2026-12-20"))
+
+    def test_flip_rate_falls_back_without_enough_data_and_measures_with_it(self):
+        self.assertEqual(ac.flip_rate([self.entry("2026-12-13", 4), self.entry("2026-12-20", 4)]), ac.DEFAULT_FLIP_RATE)
+        runs = [self.entry(f"2026-11-{d:02d}", m) for d, m in ((1, 4), (8, 4), (15, 4), (22, 4))]
+        self.assertEqual(ac.flip_rate(runs), 0.0)   # 30쌍 이상, 변화 없음 → 0
+        runs = [self.entry(f"2026-11-{d:02d}", m) for d, m in ((1, 0), (8, 10), (15, 0), (22, 10))]
+        self.assertEqual(ac.flip_rate(runs), 1.0)
+
+
+class CompetitorShare(unittest.TestCase):
+    def test_counts_each_answer_once_and_normalizes_names(self):
+        mk = lambda comps, **k: {"mentioned": False, "competitors": comps, "raw": "x" * 200, "citationType": "미언급", **k}
+        e = {"detail": {
+            "a": mk(["공집사", "공간 히어로"]),
+            "b": mk(["공집사", "공집사 ", "공간히어로(SpaceHero)"]),
+            "c": mk([], error=True),
+        }}
+        share = ac.competitor_share([e], top=5)
+        self.assertEqual([(n, c, t) for n, c, t in share], [("공간 히어로", 2, 2), ("공집사", 2, 2)])   # 동점은 이름순
+
+    def test_exclude_list_removes_channels_and_ignores_spacing(self):
+        mk = lambda comps: {"mentioned": False, "competitors": comps, "raw": "x" * 200, "citationType": "미언급"}
+        e = {"detail": {"a": mk(["네이버예약", "공집사"]), "b": mk(["네이버 예약", "스페이스클라우드", "공집사"]), "c": mk(["세바스찬"])}}
+        share = ac.competitor_share([e], exclude=["네이버 예약", "스페이스클라우드"])
+        self.assertEqual(share, [("공집사", 2, 3), ("세바스찬", 1, 3)])
+        self.assertEqual(ac.competitor_share([e], exclude=[])[0][0], "공집사")
+        self.assertIn("네이버예약", [n.replace(" ", "") for n, _, _ in ac.competitor_share([e], exclude=[])])
+
+    def test_spaceup_config_excludes_both_channels(self):
+        self.assertEqual(ac.PROJECTS["spaceup"]["competitor_exclude"], ["네이버 예약", "스페이스클라우드"])
+        self.assertNotIn("competitor_exclude", ac.PROJECTS["tryground"])
+
+    def test_slack_payload_includes_verdict_and_competitors(self):
+        h = [{"date": "2026-12-13", "engine": "Claude", "total": 10, "errors": 0, "mentioned": 4, "mention_rate": 40.0,
+              "citation_rate": 0.0, "detail": {}},
+             {"date": "2026-12-20", "engine": "Claude", "total": 10, "errors": 0, "mentioned": 5, "mention_rate": 50.0,
+              "citation_rate": 0.0, "detail": {"p": {"mentioned": True, "competitors": ["공집사"], "raw": "x" * 200, "citationType": "텍스트만 언급"}}}]
+        proj = {"label": "T", "output_dir": "o", "history": h, "warnings": [], "problems": []}
+        text = json.dumps(ac.build_slack_payload("2026-12-20", "check", [{**proj, "refined": True}]), ensure_ascii=False)
+        self.assertIn("노이즈 범위", text)
+        self.assertIn("경쟁 노출 TOP3", text)
+        self.assertIn("공집사 1건", text)
+        plain = json.dumps(ac.build_slack_payload("2026-12-20", "check", [proj]), ensure_ascii=False)   # 정교화 꺼진 프로젝트
+        self.assertNotIn("노이즈", plain)
+        self.assertNotIn("경쟁 노출", plain)
+        self.assertIn("멘션 50%", plain)
+
+
+class RefinementScope(unittest.TestCase):
+    """정교화는 스페이스업에만. 트라이그라운드는 기존 측정 방식 그대로(추세 보존)."""
+
+    def tearDown(self):
+        ac.load_project("tryground")
+
+    def test_flags(self):
+        self.assertFalse(ac.PROJECTS["tryground"]["refined"])
+        self.assertTrue(ac.PROJECTS["spaceup"]["refined"])
+
+    def test_sources_only_appended_when_refined(self):
+        ac.load_project("tryground")
+        self.assertEqual(ac.append_sources("본문", ["a.kr"]), "본문")
+        ac.load_project("spaceup")
+        self.assertIn("[검색 출처] a.kr", ac.append_sources("본문", ["a.kr"]))
+
+    def test_other_domain_label_only_when_refined(self):
+        text = "1. **트라이그라운드** - 위치: 홍대 | URL: https://other-site.kr/"
+        ac.load_project("tryground")
+        self.assertEqual(ac.parse_result(text)["citationType"], "텍스트만 언급")
+        ac.load_project("spaceup")
+        text = "1. **스페이스업** - 특징: 예약 | URL: https://spaceup.kr/"
+        self.assertEqual(ac.parse_result(text)["citationType"], "다른 도메인 언급")
+
+    def test_call_claude_adds_sources_for_spaceup_only(self):
+        block = mock.Mock(type="text", text="답변 " * 60, citations=[mock.Mock(url="https://www.space-up.co.kr/")])
+        fake = mock.Mock()
+        fake.Anthropic.return_value.messages.create.return_value = mock.Mock(content=[block])
+        with mock.patch.dict(sys.modules, {"anthropic": fake}), mock.patch.dict(ac.API_KEYS, {"anthropic": "k"}):
+            ac.load_project("tryground")
+            self.assertNotIn("[검색 출처]", ac.call_claude("q"))
+            ac.load_project("spaceup")
+            self.assertIn("[검색 출처] space-up.co.kr", ac.call_claude("q"))
+
+
 if __name__ == "__main__":
     unittest.main()
