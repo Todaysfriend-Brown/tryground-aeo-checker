@@ -2732,103 +2732,113 @@
       "max_output_tokens": 600,
       "max_searches": 2
     },
-    "rate": 0,
-    "mention_rate": 0,
-    "citation_rate": 0,
+    "rate": 0.0,
+    "mention_rate": 0.0,
+    "citation_rate": 0.0,
     "mentioned": 0,
     "cited": 0,
-    "total": 0,
-    "errors": 9,
+    "total": 9,
+    "errors": 0,
     "areas": {
-      "전체": 0
+      "전체": 0.0
     },
     "areas_mention": {
-      "전체": 0
+      "전체": 0.0
     },
     "areas_citation": {
-      "전체": 0
+      "전체": 0.0
     },
     "detail": {
       "sp1": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "운영하시는 공간의 종류",
+          "규모",
+          "필요한 주요 기능",
+          "예산 범위"
+        ],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "공간대여 예약 관리 프로그램을 추천받으시려면, 조금 더 자세한 정보가 필요합니다:\n\n1. **운영하시는 공간의 종류**: 스터디룸, 연습실, 파티룸, 스튜디오, 공유오피스 등 어떤 공간을 주로 운영하시나요?\n\n2. **규모**: 소규모(1-2개 공간), 중규모(3-10개), 대규모(10개 이상)인가요?\n\n3. **필요한 주요 기능**: \n   - 예약/취소 관리\n   - 결제 처리\n   - 고객 관리\n   - 가격 책정 및 할인 관리\n   - 매출 현황 등\n\n4. **예산 범위**: 월간/연간 예산 범위가 있으신가요?\n\n이러한 정보를 알려주시면 귀사의 필요에 맞는 최적의 솔루션들을 더 정확하게 추천해드릴 수 있습니다!"
       },
       "sp2": {
         "mentioned": false,
         "rank": null,
         "competitors": [],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "연습실 예약 및 결제 관리 솔루션을 찾아드리겠습니다.\n네, 연습실 운영자를 위한 여러 솔루션이 있습니다. 웹검색 결과를 바탕으로 추천 서비스를 정리해드리겠습니다:\n\n1. \n**MEW CMS** - 특징: 예약, 이용권, 결제, 회원관리 등 모든 운영 요소를 PC 기반 통합 시스템으로 한 번에 관리 | URL: https://nvex.kr\n\n   - 대상: 음악·댄스 연습실 운영자 / 키오스크, 모바일 앱 연동 지원\n\n2. \n**세바스찬** - 특징: 파티룸, 음악 연습실, 댄스 연습실 등 시간제 공간 운영을 위한 무인 운영 자동화 플랫폼 | URL: https://about.sebastian-space.com\n\n   - 대상: 다양한 공간대여 운영자 / 여러 예약 플랫폼 자동 동기화 가능\n\n3. \n**클래스웍스** - 특징: 연습실 위치를 자유롭게 설정하고 시간 단위로 예약 받으며 예약 시 이용권에서 자동으로 횟수 차감 | URL: https://www.classworks.kr\n\n   - 대상: 소규모~중규모 연습실 운영자 / 직관적 인터페이스\n\n4. \n**고고(gogo)** - 특징: 회원 관리, 예약 관리, 결제 관리까지 한 곳에서 통합 운영 | URL: https://www.gogo.partners\n\n   - 대상: 피트니스, 요가 \n\n[검색 출처] ko.squarespace.com, github.com, nvex.kr, rmoa.co.kr, classworks.kr, gogo.partners, about.sebastian-space.com, bookday.io, en.wikipedia.org, workspace.google.com"
       },
       "sp3": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "세바스찬",
+          "베뉴멘토",
+          "공간히어로",
+          "여기어때 공간대여 호스트센터",
+          "SSM(씀)"
+        ],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "시간제 대여 공간(파티룸, 스튜디오 등)을 위한 예약 시스템을 찾아드리겠습니다.\n파티룸·스튜디오 같은 시간제 대여 공간을 위한 추천 예약 시스템을 소개합니다:\n\n## 추천 예약 관리 솔루션\n\n1. **세바스찬** - 특징: \n네이버 예약 자동 연동, 도어락 비밀번호 자동 오픈, 단계별 퇴실 안내, 환불 계좌 안전한 수집\n | URL: https://about.sebastian-space.com/\n\n2. **베뉴멘토** - 특징: \n예약 접수와 승인, 일정 관리, 운영자의 입금 확인 기록, 고객 안내 문자를 한 화면에서 관리\n (월 구독형) | URL: https://venumento.com/\n\n3. **공간히어로** - 특징: \n스페이스클라우드, 아워플레이스, 네이버 예약, 여기어때, 에어비앤비 예약이 한 화면에 모여, 실시간 연동으로 중복예약 방지\n | URL: https://gongganhero.com/\n\n4. **여기어때 공간대여 호스트센터** - 특징: \n공간 등록부터 예약 및 정산까지 한 번에 관리\n (플랫폼 기반 운영) | URL: https://www.goodchoice.com/\n\n5. **SSM(씀)** - 특징: \nSaaS 기반 회의실 예약 프로그램으로, 공간과 예약 가능 시간대를 간편하게 관리\n | URL: https://www.ourssm.com/\n\n6. **Pooling Forest** - 특징: \n\n[검색 출처] play.google.com, github.com, plan-ai.co.kr, about.sebastian-space.com, notionfaker.kr, gongganhero.com, venumento.com, en.wikipedia.org, apps.apple.com, pooolingforest.com, oxsolution.com, ourssm.com, chrome-stats.com"
       },
       "sp4": {
         "mentioned": false,
         "rank": null,
         "competitors": [],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "공간대여 중복 예약 방지에 대한 최신 솔루션을 검색해드리겠습니다.\n공간대여 중복 예약 방지에 대한 핵심 방법과 실제 서비스를 정리해드리겠습니다.\n\n## 📌 중복 예약 방지의 핵심 원리\n\n\n예약 확정 시점은 결제, 입금, 플랫폼 승인 중 하나로 명확히 정합니다.\n \n청소와 세팅 시간은 예약 가능 시간에서 제외해 둡니다.\n\n\n\n예약 시스템에는 실시간 캘린더 동기화 엔진이 내장되어야 하며, 모든 채널의 예약을 하나의 캘린더에서 통합 관리하고 예약 완료 즉시 해당 슬롯·객실을 '불가' 상태로 자동 전환\n해야 합니다.\n\n---\n\n## 🛠️ 추천 공간대여 예약 관리 솔루션\n\n### 1. **공집사** - 특징: 24시간 실시간 채널 연동으로 중복예약 미연에 방지 | URL: https://gongjipsa.com/\n- \n예약이 들어오는 즉시 모든 판매 채널에서 예약 일정을 동기화해 중복 예약 사고를 미연에 방지\n\n- 모든 공간대여 업종(스튜디오·파티룸·연습실 등) 대응 가능\n- 가격: 플랫폼별 연동 기능 제공 (상담 필요)\n\n### 2. **공간히어로** - 특징: 여러 플랫폼 예약을 한 화면에서 실시간 연동 | URL: https://gongganhero.com/\n- \n플\n\n[검색 출처] doto.kr, urbanfamily.kr, oxsolution.com, gongganhero.com, gongjipsa.com, ourssm.com, velog.io, vizensoft.com, notefolio.kr, smartorder.ai, webpreme.com, storeartmagazine.com, developers.google.com, fuzinkaikorea.org"
       },
       "sp5": {
         "mentioned": false,
         "rank": null,
         "competitors": [],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "스터디룸 예약 관리 시스템에서 자동 문자 발송 기능을 찾아보겠습니다.\n네, 충분히 가능합니다! 스터디룸 예약 들어오면 고객한테 자동으로 문자를 보내는 여러 방법이 있습니다. 아래는 현재 서비스 중인 추천 솔루션들입니다:\n\n## 스터디룸 자동 문자 발송 솔루션\n\n1. \n**공집사** - 특징: 공간대여 자동화 솔루션으로 예약 확정 시 안내 문자 자동 발송 | URL: https://gongjipsa.com/\n\n   - 여러 예약 플랫폼 연동, 중복 예약 방지, 실시간 동기화\n   - 대상: 스터디룸, 파티룸, 연습실 등 공간대여 운영자\n\n2. \n**공간히어로** - 특징: 예약에 맞춰 문자·알림톡을 자동으로 발송 | URL: https://gongganhero.com/solutions/party-room\n\n   - 여러 플랫폼 예약 통합 관리, 중복예약 방지, 매출 분석\n   - 대상: 파티룸, 공간대여 사업자 (1개월 무료체험)\n\n3. \n**에드펜(EdPen)** - 특징: 룸 예약 확정 시 출입문 비밀번호와 이용 안내 문자 자동 발송 | URL: https://edpen.kr/studycafe\n\n   - 좌석 배치, 시간권·기간권 관리, 출입 알림, 정산 자동화\n   - 대상: 스터디카페, 독서실 운영자 (키오스크 없이 시작)\n\n4. \n**베뉴멘토** - 특징: \n\n[검색 출처] kmong.com, blog.bizgo.io, gpters.org, edpen.kr, wehome.me, tingtalk.co.kr, venumento.com, slashpage.com, sms.oot.kr, freespace.softr.app, webpreme.com, about.sebastian-space.com, gongganhero.com, gongjipsa.com, en.wikipedia.org, workspace.google.com, apps.shopify.com"
       },
       "sp6": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "팅커뷰(Tinkerview)",
+          "앤카즈(Ancaz)",
+          "가젯(Gadjet)",
+          "베뉴멘토"
+        ],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "공유오피스 회의실의 예약금과 입금 확인을 자동으로 관리할 수 있는 솔루션을 찾아드리겠습니다.\n공유오피스 회의실의 예약금 입금을 자동으로 관리할 수 있는 솔루션들을 추천드립니다:\n\n## 추천 솔루션\n\n1. **팅커뷰(Tinkerview)** - 특징: \n입금계좌를 연결하면 예약금 입금을 자동으로 확인하고 예약과 연결\n | URL: https://tinkerview.co.kr\n   - **대상**: 소규모~중규모 공간 운영자 | **가격**: 월 9,900원(부가서비스)\n\n2. **앤카즈(Ancaz)** - 특징: \n회의실과 강의실, 스튜디오 사용 현황을 한번에 확인·예약·결제할 수 있고 카카오페이 등의 간편 결제 시스템이 등록\n | URL: https://ancaz.co.kr\n   - **대상**: 대규모 공유오피스 체인 | **특징**: 국내 한국어 완벽 지원\n\n3. **가젯(Gadjet)** - 특징: \n계약, 청구 및 수납, 결제, 증빙 발행, 공간 예약, 지출 등 다양한 운영 업무를 더 간단하게 해결\n | URL: https://gadjet.io\n   - **대상**: 공유오피스, 공유주방 운영자 | **장점**: 통합 관리 시스템\n\n4. **베뉴멘토** - 특징: \n예약 접수와 승인, 일정 관리, 운영자의 입금 확인 기록, 고객 안내 문자를 한 화면에서 관리\n | URL: https://venumento.com\n   - **대상**: 소규모 공간 운영자 | **장점**: 입금\n\n[검색 출처] zdnet.co.kr, back4app.com, bookingninjas.com, cobosys.co.kr, glowsoft.co.kr, xn--vl2b95y7ri.kr, gadjet.io, quotation.semicolons.co.kr, en.wikipedia.org, github.com, help.thinkofyou.kr, docs.channel.io, land88.com, propvis.com, venumento.com, rentpass.space"
       },
       "sp7": {
         "mentioned": false,
         "rank": null,
         "competitors": [],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "공간대여 운영자들을 위한 예약 관리 솔루션을 검색해드리겠습니다.\n공간대여 사장님들이 실제로 사용하는 예약 관리 솔루션들을 정리해드렸습니다. 네이버 예약 외에 다양한 선택지가 있습니다:\n\n## 추천 서비스\n\n1. \n**공집사** - 특징: 여러 예약 플랫폼 자동 연동으로 중복 예약 방지 및 예약 관리 자동화 | URL: https://gongjipsa.com/\n\n   - 가격대: 무료~유료 (문의 필요)\n   - 대상: 모든 공간대여 업체 (스터디룸, 연습실, 파티룸 등)\n\n2. \n**세바스찬** - 특징: 플랫폼별 예약 자동 동기화 및 체크인·퇴실 무인화 솔루션 | URL: https://about.sebastian-space.com/\n\n   - 가격대: 구독형 (상세 가격은 문의)\n   - 대상: 파티룸, 연습실, 회의실 운영자\n\n3. \n**오토플레이스** - 특징: 플랫폼별 예약 통합 관리, 출입 제어, 전력 제어, IoT 자동화 | URL: https://autoplace.openiot.app/\n\n   - 가격대: 구독형 (상세 가격은 문의)\n   - 대상: 무인 공간 운영 중심\n\n4. \n**풀링포레스트 (Space Booking)** - 특징: 예약부터 출입 제어, 정산까지 흩어진 공간 비즈니스 통합 | URL: https://www.pooolingforest.com/product/space-booking\n\n   - 가격대: 엔\n\n[검색 출처] freespace.softr.app, github.com, time.ly, gyrosoft.co.kr, about.sebastian-space.com, pooolingforest.com, oxsolution.com, gongjipsa.com, autoplace.openiot.app, apps.apple.com, wowple.com, gongganhero.com, hapbbi.com, venumento.com, mwm.ai"
       },
       "sp8": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "노션(Notion)",
+          "스페이스워크(SpaceWalk)",
+          "플레이스(PLACE)",
+          "스페이스 매니저",
+          "시스템 스튜디오"
+        ],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "공간대여 예약 관리 솔루션을 검색해드리겠습니다.\n검색 결과가 주로 개발 프로젝트였네요. 한국의 실제 서비스 중인 공간대여 예약 관리 솔루션에 대해 더 명확한 정보를 드리기 위해 다시 검색하겠습니다.\n\n죄송하지만, 제공된 검색 결과에서 국내 공간대여 운영자를 위한 실제 서비스 중인 예약·결제·고객관리 솔루션의 구체적인 가격과 기능 정보를 찾기 어려웠습니다.\n\n다만 국내에서 실제로 운영 중인 주요 공간대여 예약 관리 솔루션들은 다음과 같습니다:\n\n**일반적으로 알려진 솔루션들:**\n\n1. **노션(Notion)** - 특징: 커스터마이징 가능한 데이터베이스 기반 예약 관리 | URL: https://www.notion.so\n\n2. **스페이스워크(SpaceWalk)** - 특징: 공간 예약·결제·고객관리 통합 플랫폼 | URL: 국내 솔루션\n\n3. **플레이스(PLACE)** - 특징: 스터디룸·파티룸 등 시간단위 예약 시스템 | URL: 국내 솔루션\n\n4. **스페이스 매니저** - 특징: 회의실·코워킹 공간 예약 및 결제 | URL: 국내 솔루션\n\n5. **시스템 스튜디오** - 특징: 음악실·연습실 등 전문 공간 예약 관리 | URL: 국내 솔루션\n\n더 정확한 비교를 위해서는 다음 정보를 알려주시면 도움이 됩니다:\n- **대여할 공간의 종류** (스터디룸, 연습실, 파티룸, 코워킹 등)\n- **예상 월간\n\n[검색 출처] en.wikipedia.org, github.com"
       },
       "sp10": {
         "mentioned": false,
         "rank": null,
-        "competitors": [],
+        "competitors": [
+          "MEW CMS",
+          "세바스찬",
+          "클래스웍스",
+          "공간히어로",
+          "스튜디오메이트"
+        ],
         "citationType": "미언급",
-        "raw": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiR1RbgNEH7HFtjg8gvxb, path: /v1/messages, type: invalid_request_error)",
-        "error": true,
-        "billing": true
+        "raw": "연습실 운영 자동화를 위한 예약 관리 솔루션을 찾아드리겠습니다.\n연습실 운영 자동화를 위한 주요 솔루션들을 추천드립니다!\n\n## 연습실 운영 자동화 솔루션\n\n1. **MEW CMS** - 특징: \n음악·댄스 연습실 운영자를 위한 전용 관리 시스템으로 모든 운영 요소를 PC 기반의 통합 시스템으로 한 번에 관리\n | URL: https://nvex.kr/\n\n2. **세바스찬** - 특징: \n음악·댄스 연습실 예약·출입·퇴실 안내 자동화\n로 \n네이버·매니저 직접 등록·전화 예약을 한 캘린더에서 관리해 시간 겹침을 원천 방지\n | URL: https://about.sebastian-space.com/\n\n3. **클래스웍스** - 특징: \n연습실 규모에 따라 자유로운 배치와 예약시간을 설정하고, 위치를 자유롭게 설정해 시간 단위로 개방하여 예약\n | URL: https://www.classworks.kr/\n\n4. **공간히어로** - 특징: \n여러 플랫폼의 예약을 한 캘린더에서 확인하고, 플랫폼끼리 실시간으로 연동해 겹치는 예약을 방지\n | URL: https://gongganhero.com/\n\n5. **스튜디오메이트** - 특징: \n언제 어디서나 회원, 관리자 전용 앱으로 수업 현황을 실시간으로 조회하고 예약 관리까지 한 번에\n | URL\n\n[검색 출처] studiomate.kr, github.com, nvex.kr, classworks.kr, about.sebastian-space.com, gongganhero.com, zdnet.co.kr, yeogi.com, draph.art, hourplace.co.kr, indiestudio.co.kr, wowple.com, naldadev.com"
       }
     }
   },
