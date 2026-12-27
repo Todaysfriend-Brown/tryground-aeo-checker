@@ -175,7 +175,8 @@ class RetryAndPacing(unittest.TestCase):
     def test_gemini_calls_are_spaced_out(self):
         _, _, sleeps = self.run_engine(lambda n: GOOD, engine="Gemini", prompts=3)
         self.assertEqual(len(sleeps), 2)
-        self.assertTrue(all(12 <= s <= 13 for s in sleeps), sleeps)
+        gap = ac.MIN_CALL_INTERVAL["Gemini"]
+        self.assertTrue(all(gap - 1 <= s <= gap for s in sleeps), sleeps)
 
 
 OPENAI_BILLING = "Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API', 'type': 'insufficient_quota', 'code': 'credit_balance_exhausted'}}"
@@ -277,7 +278,7 @@ class MeasurementConditions(unittest.TestCase):
         self.assertEqual(ac.build_setting_changes(h), {})
 
     def test_current_settings_cover_every_engine(self):
-        self.assertEqual(set(ac.CALL_SETTINGS), set(ac.ENGINES))
+        self.assertEqual(set(ac.CALL_SETTINGS), set(ac.ALL_ENGINES))
 
 
 class AddEntry(unittest.TestCase):
@@ -477,11 +478,15 @@ class MultiProject(unittest.TestCase):
         # 각 프로젝트는 자기 질문만 보냈다
         sp_qs = {p["q"] for p in ac.SPACEUP_PROMPTS}
         self.assertTrue(all((key == "spaceup") == (q in sp_qs) for key, q in seen))
-        self.assertEqual(len(seen), len(ac.TRYGROUND_PROMPTS) + len(ac.SPACEUP_PROMPTS))
+        # 스페이스업은 질문당 repeats회 반복 측정, 트라이그라운드는 1회
+        self.assertEqual(len(seen), len(ac.TRYGROUND_PROMPTS) + len(ac.SPACEUP_PROMPTS) * ac.PROJECTS["spaceup"]["repeats"])
         # 각 history에는 자기 프롬프트 id만 있고, 자기 브랜드로 멘션이 잡혔다
         sp = hist["spaceup_results"][0]
         self.assertEqual(set(sp["detail"]), {p["id"] for p in ac.SPACEUP_PROMPTS})
         self.assertEqual(sp["mention_rate"], 100.0)
+        self.assertEqual(sp["repeats"], 3)
+        self.assertEqual(sp["total"], len(ac.SPACEUP_PROMPTS) * 3)   # 분모는 응답 수 (질문 수 × 반복)
+        self.assertNotIn("repeats", hist["aeo_results"][0])
         self.assertEqual(set(hist["aeo_results"][0]["detail"]), {p["id"] for p in ac.TRYGROUND_PROMPTS})
         self.assertEqual(ac.PROJECT_KEY, "tryground")   # main()이 끝나면 원래 프로젝트로 복원
 
@@ -816,6 +821,255 @@ class RefinementScope(unittest.TestCase):
             self.assertNotIn("[검색 출처]", ac.call_claude("q"))
             ac.load_project("spaceup")
             self.assertIn("[검색 출처] space-up.co.kr", ac.call_claude("q"))
+
+
+def _res(mentioned, cite="미언급", comps=None, raw=None, error=False):
+    return {"mentioned": mentioned, "rank": 1 if mentioned else None, "competitors": comps or [],
+            "citationType": cite if mentioned else "미언급", "raw": raw or ("x" * 200), **({"error": True} if error else {})}
+
+
+class RepeatedMeasurement(unittest.TestCase):
+    def setUp(self):
+        ac.load_project("spaceup")
+
+    def tearDown(self):
+        ac.load_project("tryground")
+
+    def test_config(self):
+        self.assertEqual(ac.PROJECTS["spaceup"]["repeats"], 3)
+        self.assertNotIn("repeats", ac.PROJECTS["tryground"])
+
+    def test_combine_majority_and_prefers_cited_representative(self):
+        a = [_res(True), _res(True, "홈페이지 링크"), _res(False)]
+        c = ac.combine_repeats(a)
+        self.assertTrue(c["mentioned"])
+        self.assertEqual(c["citationType"], "홈페이지 링크")
+        self.assertEqual(len(c["repeats"]), 3)
+        c = ac.combine_repeats([_res(True), _res(False), _res(False)])
+        self.assertFalse(c["mentioned"])
+
+    def test_combine_ties_count_as_not_mentioned_and_all_errors_stay_error(self):
+        self.assertFalse(ac.combine_repeats([_res(True), _res(False)])["mentioned"])
+        c = ac.combine_repeats([_res(False, error=True)] * 3)
+        self.assertTrue(ac.is_error_result(c))
+        self.assertEqual(len(c["repeats"]), 3)
+
+    def test_single_attempt_is_unchanged(self):
+        r = _res(True)
+        self.assertIs(ac.combine_repeats([r]), r)
+
+    def test_stats_count_every_valid_response(self):
+        detail = {p["id"]: ac.combine_repeats([_res(True, "홈페이지 링크"), _res(False), _res(False)]) for p in ac.PROMPTS}
+        s = ac.calc_stats(detail)
+        n = len(ac.PROMPTS)
+        self.assertEqual((s["total"], s["mentioned"], s["cited"], s["errors"]), (n * 3, n, n, 0))
+        self.assertAlmostEqual(s["mention_rate"], 100 / 3)
+        self.assertEqual(s["areas"]["전체"]["total"], n * 3)
+
+    def test_errors_inside_repeats_are_excluded_individually(self):
+        detail = {p["id"]: ac.combine_repeats([_res(True), _res(True), _res(False, error=True)]) for p in ac.PROMPTS}
+        s = ac.calc_stats(detail)
+        n = len(ac.PROMPTS)
+        self.assertEqual((s["total"], s["mentioned"], s["errors"]), (n * 2, n * 2, n))
+
+    def test_too_few_valid_responses_excludes_the_run(self):
+        detail = {p["id"]: ac.combine_repeats([_res(True, error=True), _res(True, error=True), _res(True)]) for p in ac.PROMPTS}
+        s = ac.calc_stats(detail)
+        self.assertEqual(s["total"], 0)   # 유효 응답 1/3 < 50%
+        self.assertEqual((s["valid_samples"], s["samples"]), (len(ac.PROMPTS), len(ac.PROMPTS) * 3))
+
+    def test_run_engine_calls_each_question_repeats_times(self):
+        seen = []
+        with mock.patch.dict(ac.CALL_FN, {"Claude": lambda q: seen.append(q) or "스페이스업 " * 40}), \
+             mock.patch.object(ac, "PROMPTS", ac.PROMPTS[:2]), mock.patch.object(ac.time, "sleep", lambda s: None), \
+             contextlib.redirect_stdout(io.StringIO()):
+            res = ac.run_engine("Claude")
+        self.assertEqual(len(seen), 6)
+        self.assertTrue(all(len(r["repeats"]) == 3 for r in res.values()))
+
+    def test_billing_error_stops_remaining_repeats_and_questions(self):
+        calls = []
+
+        def boom(q):
+            calls.append(q)
+            raise Exception(ANTHROPIC_BILLING)
+
+        with mock.patch.dict(ac.CALL_FN, {"Claude": boom}), mock.patch.object(ac, "PROMPTS", ac.PROMPTS[:3]), \
+             mock.patch.object(ac.time, "sleep", lambda s: None), contextlib.redirect_stdout(io.StringIO()):
+            res = ac.run_engine("Claude")
+        self.assertEqual(len(calls), 1)   # 첫 호출 하나로 전부 중단
+        self.assertTrue(all(r.get("billing") for r in res.values()))
+
+    def test_validate_history_checks_each_repeat(self):
+        detail = {p["id"]: ac.combine_repeats([_res(True, raw="스페이스업 " * 40) | {"mentioned": True}] * 3) for p in ac.PROMPTS}
+        entry = {"date": "2026-12-27", "engine": "Claude", "settings": {}, "repeats": 3, **ac.stats_fields(ac.calc_stats(detail)), "detail": detail}
+        self.assertEqual(ac.validate_history([entry]), [])
+        detail[ac.PROMPTS[0]["id"]]["repeats"][1]["mentioned"] = False   # 원문은 브랜드가 있는데 판정만 바꿔치기
+        issues = ac.validate_history([entry])
+        self.assertTrue(any("멘션 판정" in i for i in issues), issues)
+
+    def test_verdict_uses_fractional_threshold_for_repeated_runs(self):
+        def e(date, mentioned, repeats):
+            n = 9 * repeats
+            return {"date": date, "engine": "Claude", "total": n, "mentioned": mentioned, "mention_rate": mentioned / n * 100,
+                    "citation_rate": 0, "errors": 0, "detail": {}, **({"repeats": repeats} if repeats > 1 else {})}
+        # 3회 vs 3회: 질문 9개에서 1.14개(≈12.7%p)를 넘어야 유의미. 27개 중 2개(7.4%p)는 노이즈, 5개(18.5%p)는 유의미
+        self.assertFalse(ac.change_verdict([e("a", 9, 3), e("b", 11, 3)], "Claude", "b")["significant"])
+        self.assertTrue(ac.change_verdict([e("a", 9, 3), e("b", 14, 3)], "Claude", "b")["significant"])
+
+    def test_flip_rate_ignores_repeated_entries(self):
+        def e(date, repeats):
+            d = {f"p{i}": _res(i < 4) for i in range(10)}
+            return {"date": date, "engine": "Claude", "total": 10, "mentioned": 4, "mention_rate": 40, "citation_rate": 0, "errors": 0,
+                    "detail": d, **({"repeats": repeats} if repeats > 1 else {})}
+        h = [e(f"2026-11-{d:02d}", 3) for d in (1, 8, 15, 22)]
+        self.assertEqual(ac.flip_rate(h), ac.DEFAULT_FLIP_RATE)   # 반복 측정만 있으면 기준 데이터 부족
+
+
+class CompetitorMergeAndPrefix(unittest.TestCase):
+    def test_merge_prefix_names_and_count_once_per_answer(self):
+        mk = lambda comps: _res(False, comps=comps)
+        e = {"detail": {"a": mk(["오토퍼스", "오토퍼스 공유플랫폼"]), "b": mk(["오토퍼스 공유플랫폼", "공집사"]), "c": mk(["SimplyBook.me", "SimplyBook"])}}
+        share = ac.competitor_share([e], top=5, exclude=[], merge=["오토퍼스", "SimplyBook"])
+        self.assertEqual(share, [("오토퍼스", 2, 3), ("SimplyBook", 1, 3), ("공집사", 1, 3)])
+
+    def test_exclude_also_drops_names_starting_with_it(self):
+        e = {"detail": {"a": _res(False, comps=["스페이스클라우드 파트너스", "스페이스클라우드 (호스트센터)", "공집사", "네이버 예약"])}}
+        self.assertEqual(ac.competitor_share([e], exclude=["네이버 예약", "스페이스클라우드"], merge=[]), [("공집사", 1, 1)])
+
+    def test_counts_each_repeat_as_its_own_answer(self):
+        e = {"detail": {"a": ac.combine_repeats([_res(False, comps=["공집사"]), _res(False, comps=["공집사"]), _res(False, comps=["세바스찬"])])}}
+        share = dict((n, (c, t)) for n, c, t in ac.competitor_share([e], exclude=[], merge=[]))
+        self.assertEqual(share, {"공집사": (2, 3), "세바스찬": (1, 3)})
+
+    def test_spaceup_config(self):
+        self.assertEqual(ac.PROJECTS["spaceup"]["competitor_merge"], {"오토퍼스": [], "SimplyBook": ["심플리북"]})
+
+    def test_aliases_in_other_script_merge_into_the_representative_name(self):
+        e = {"detail": {"a": _res(False, comps=["SimplyBook.me"]), "b": _res(False, comps=["심플리북(SimplyBook.me)"]), "c": _res(False, comps=["심플리북"])}}
+        self.assertEqual(ac.competitor_share([e], exclude=[], merge={"SimplyBook": ["심플리북"]}), [("SimplyBook", 3, 3)])
+
+
+PPLX_RESPONSE = {
+    "status": "completed",
+    "output": [
+        {"type": "search_results", "queries": ["q"], "results": [
+            {"id": 1, "url": "https://www.space-up.co.kr/", "title": "스페이스업"},
+            {"id": 2, "url": "https://onvi.kr/a?x=1", "title": "온비"},
+            {"id": 3, "url": "https://www.space-up.co.kr/pricing", "title": "요금"}]},
+        {"type": "message", "role": "assistant", "content": [
+            {"type": "output_text", "text": "1. **스페이스업** - 특징: 예약 통합 | URL: https://www.space-up.co.kr/ " * 3,
+             "annotations": [{"type": "url_citation", "url": "https://www.spacecloud.kr/x", "title": "t"}]}]},
+    ],
+}
+
+
+class PerplexityEngine(unittest.TestCase):
+    def tearDown(self):
+        ac.load_project("tryground")
+
+    def fake_openai(self, payload=PPLX_RESPONSE):
+        resp = mock.Mock()
+        resp.model_dump.return_value = payload
+        resp.output_text = ""
+        module = mock.Mock()
+        module.OpenAI.return_value.responses.create.return_value = resp
+        return module
+
+    def test_engine_lists_per_project(self):
+        ac.load_project("tryground")
+        self.assertEqual(ac.ENGINES, ["Claude", "ChatGPT", "Gemini"])
+        ac.load_project("spaceup")
+        self.assertEqual(ac.ENGINES, ["Claude", "ChatGPT", "Gemini", "Perplexity"])
+        self.assertIn("Perplexity", ac.ALL_ENGINES)
+
+    def test_sources_and_text_parsing(self):
+        self.assertEqual(ac.perplexity_sources(self.fake_openai().OpenAI().responses.create()), ["space-up.co.kr", "onvi.kr", "spacecloud.kr"])
+        text = ac.perplexity_text(self.fake_openai().OpenAI().responses.create())
+        self.assertIn("스페이스업", text)
+        self.assertEqual(ac.perplexity_sources(object()), [])
+        self.assertEqual(ac.perplexity_text({"output": []}), "")
+
+    def test_call_uses_agent_api_with_web_search_tool(self):
+        fake = self.fake_openai()
+        ac.load_project("spaceup")
+        with mock.patch.dict(sys.modules, {"openai": fake}), mock.patch.dict(ac.API_KEYS, {"perplexity": "pk"}):
+            out = ac.call_perplexity("공간대여 예약 관리 프로그램 추천해줘")
+        fake.OpenAI.assert_called_once_with(api_key="pk", base_url="https://api.perplexity.ai/v1")
+        kw = fake.OpenAI.return_value.responses.create.call_args.kwargs
+        self.assertEqual(kw["model"], "perplexity/sonar")
+        self.assertEqual(kw["extra_body"]["tools"], [{"type": "web_search"}])   # 도구가 없으면 검색 없이 답한다
+        self.assertGreaterEqual(kw["extra_body"]["max_steps"], 2)               # 기본 1이면 검색이 안 돌 수 있음
+        self.assertEqual(kw["instructions"], ac.SYSTEM_PROMPT)
+        self.assertIn(ac.SOURCES_MARKER + " space-up.co.kr", out)
+        # 출처 도메인이 우리 것이면 인용으로 잡힌다
+        self.assertEqual(ac.parse_result(out)["citationType"], "홈페이지 링크")
+
+    def test_payment_required_is_billing_error_and_stops(self):
+        class E(Exception):
+            status_code = 402
+        self.assertTrue(ac.is_billing_error(E("Payment Required")))
+        self.assertFalse(ac.is_transient_error(E("Payment Required")))
+
+    def test_only_spaceup_runs_perplexity(self):
+        for key, expected in (("tryground", 0), ("spaceup", 1)):
+            calls = []
+            ac.load_project(key)
+            with mock.patch.dict(ac.CALL_FN, {"Perplexity": lambda q: calls.append(q) or "스페이스업 트라이그라운드 " * 30}), \
+                 mock.patch.dict(ac.API_KEYS, {"perplexity": "k", "anthropic": "", "openai": "", "gemini": ""}), \
+                 mock.patch.dict(ac.PROJECTS[key], {"prompts": ac.PROJECTS[key]["prompts"][:1], "repeats": 1}), \
+                 mock.patch.object(ac.time, "sleep", lambda s: None), \
+                 mock.patch.object(ac, "validate_history", lambda h: []), \
+                 mock.patch.object(ac, "generate_dashboard", lambda h: ""), mock.patch.object(ac, "generate_report_page", lambda d, e: ""), \
+                 mock.patch.object(ac, "generate_matrix_page", lambda h: ""), \
+                 mock.patch.object(Path, "write_text", lambda *a, **k: 0), mock.patch.object(Path, "mkdir", lambda *a, **k: None), \
+                 mock.patch.object(Path, "exists", lambda self: False), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                ac.run_project(key, False, "2026-12-27")
+            self.assertEqual(len(calls), expected, key)
+
+    def test_warns_when_search_produced_no_sources(self):
+        ac.load_project("spaceup")
+        with mock.patch.dict(ac.CALL_FN, {"Perplexity": lambda q: "스페이스업 예약 서비스입니다. " * 20}), \
+             mock.patch.dict(ac.API_KEYS, {"perplexity": "k", "anthropic": "", "openai": "", "gemini": ""}), \
+             mock.patch.dict(ac.PROJECTS["spaceup"], {"prompts": ac.PROJECTS["spaceup"]["prompts"][:2], "repeats": 1}), \
+             mock.patch.object(ac.time, "sleep", lambda s: None), \
+             mock.patch.object(ac, "validate_history", lambda h: []), \
+             mock.patch.object(ac, "generate_dashboard", lambda h: ""), mock.patch.object(ac, "generate_report_page", lambda d, e: ""), \
+             mock.patch.object(ac, "generate_matrix_page", lambda h: ""), \
+             mock.patch.object(Path, "write_text", lambda *a, **k: 0), mock.patch.object(Path, "mkdir", lambda *a, **k: None), \
+             mock.patch.object(Path, "exists", lambda self: False), \
+             contextlib.redirect_stdout(io.StringIO()):
+            out = ac.run_project("spaceup", False, "2026-12-27")
+        self.assertTrue(any("웹검색 근거가 한 건도 없음" in w for w in out["warnings"]), out)
+
+    def test_engine_flag_accepts_perplexity(self):
+        self.assertEqual(ac.parse_engine_filter(["x", "--engine=perplexity"]), ["Perplexity"])
+
+    def test_dashboard_and_slack_show_perplexity_only_for_spaceup(self):
+        def entry(eng):
+            d = {p["id"]: _res(False) for p in ac.PROMPTS}
+            return {"date": "2026-12-27", "engine": eng, "settings": {}, **ac.stats_fields(ac.calc_stats(d)), "detail": d}
+        ac.load_project("spaceup")
+        h = [entry(e) for e in ac.ENGINES]
+        html = ac.generate_dashboard(h)
+        self.assertIn("전체 (4개 평균)", html)
+        self.assertIn('data-engine="Perplexity"', html)
+        self.assertEqual(ac.validate_history(h), [])
+        slack = json.dumps(ac.build_slack_payload("2026-12-27", "check", [
+            {"label": "S", "output_dir": "o", "history": h, "warnings": [], "problems": [], "engines": ac.PROJECTS["spaceup"]["engines"]}]), ensure_ascii=False)
+        self.assertIn("*Perplexity*", slack)
+        ac.load_project("tryground")
+        h = [entry(e) for e in ac.ENGINES]
+        html = ac.generate_dashboard(h)
+        self.assertIn("전체 (3개 평균)", html)
+        self.assertNotIn('data-engine="Perplexity"', html)
+        self.assertNotIn("Perplexity", json.dumps(ac.build_slack_payload("2026-12-27", "check", [
+            {"label": "T", "output_dir": "o", "history": h, "warnings": [], "problems": [], "engines": ac.PROJECTS["tryground"].get("engines", ac.DEFAULT_ENGINES)}])))
+
+    def test_done_this_week_does_not_require_perplexity(self):
+        h = [{"date": "2026-12-27", "engine": e, "total": 9} for e in ("Claude", "ChatGPT", "Gemini")]
+        self.assertTrue(ac.done_this_week([h], "2026-12-28"))
 
 
 if __name__ == "__main__":

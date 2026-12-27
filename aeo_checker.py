@@ -1,7 +1,7 @@
 """
 AEO 인용률 자동 체커 (트라이그라운드 · 스페이스업)
 ================================================
-Claude + ChatGPT + Gemini 3개 엔진에 프로젝트별 질문을 던지고
+Claude + ChatGPT + Gemini 3개 엔진(스페이스업은 Perplexity 추가)에 프로젝트별 질문을 던지고
 브랜드가 언급·인용되는지 프로젝트마다 대시보드로 누적 기록합니다.
 
 프로젝트 (PROJECTS 참고):
@@ -13,6 +13,7 @@ Claude + ChatGPT + Gemini 3개 엔진에 프로젝트별 질문을 던지고
        export OPENAI_API_KEY="sk-..."
        export GEMINI_API_KEY="AIza..."
        export ANTHROPIC_API_KEY="sk-ant-..."
+       export PERPLEXITY_API_KEY="pplx-..."   # 선택: 스페이스업만 사용. 없으면 Perplexity는 건너뜀
   2. python aeo_checker.py                      # 전체 프로젝트
      python aeo_checker.py --project=spaceup    # 특정 프로젝트만
      python aeo_checker.py --rebuild-only       # API 호출 없이 페이지만 재생성
@@ -21,7 +22,7 @@ Claude + ChatGPT + Gemini 3개 엔진에 프로젝트별 질문을 던지고
 GitHub Actions로 자동 실행할 때:
   - 코드에 키를 직접 쓰지 않음. 대신 저장소 Settings → Secrets and
     variables → Actions 에서 OPENAI_API_KEY / GEMINI_API_KEY /
-    ANTHROPIC_API_KEY 3개를 등록해두면, aeo-check.yml 워크플로우가
+    ANTHROPIC_API_KEY 3개(+ 선택: PERPLEXITY_API_KEY)를 등록해두면, aeo-check.yml 워크플로우가
     실행 시점에 자동으로 환경변수를 주입한다.
 
 필요 패키지:
@@ -59,6 +60,7 @@ API_KEYS = {
     "openai": os.environ.get("OPENAI_API_KEY", ""),
     "gemini": os.environ.get("GEMINI_API_KEY", ""),
     "anthropic": os.environ.get("ANTHROPIC_API_KEY", ""),
+    "perplexity": os.environ.get("PERPLEXITY_API_KEY", ""),
 }
 
 TRYGROUND_PROMPTS = [
@@ -115,8 +117,10 @@ SPACEUP_SYSTEM_PROMPT = """당신은 공간대여(스터디룸·연습실·파�
 
 최소 3개, 최대 7개 서비스를 추천하고, 가격대나 대상 고객도 간단히 언급해주세요."""
 
-ENGINES = ["Claude", "ChatGPT", "Gemini"]
-ENGINE_COLORS = {"Claude": "#6366f1", "ChatGPT": "#10a37f", "Gemini": "#4285f4"}
+ALL_ENGINES = ["Claude", "ChatGPT", "Gemini", "Perplexity"]   # 코드가 지원하는 전체 엔진
+DEFAULT_ENGINES = ["Claude", "ChatGPT", "Gemini"]               # 프로젝트가 따로 지정하지 않으면 쓰는 엔진 (기존 측정 방식)
+ENGINES = list(DEFAULT_ENGINES)                                 # 현재 활성 프로젝트의 엔진 — load_project가 바꾼다
+ENGINE_COLORS = {"Claude": "#6366f1", "ChatGPT": "#10a37f", "Gemini": "#4285f4", "Perplexity": "#20808d"}
 
 # 프로젝트(추적 대상 브랜드) 레지스트리. main()은 기본적으로 이 전체를 순회해서 매주 둘 다 체크한다.
 PROJECTS = {
@@ -143,7 +147,14 @@ PROJECTS = {
         "system_prompt": SPACEUP_SYSTEM_PROMPT,
         "refined": True,   # 스페이스업만 정교화 적용 (2026-12-26 결정)
         # 경쟁 노출 TOP에서 뺄 이름: 스페이스업이 예약을 가져오는 채널이라 경쟁 상대가 아니다. 표시에만 영향, 저장 데이터·측정값은 그대로.
-        "competitor_exclude": ["네이버 예약", "스페이스클라우드"],
+        "competitor_exclude": ["네이버 예약", "스페이스클라우드"],   # 이 이름으로 '시작하는' 것도 함께 뺀다 (스페이스클라우드 파트너스 등)
+        # 같은 서비스인데 표기가 다른 이름을 하나로 합친다. {대표 이름: [다른 표기…]} — 대표 이름이나 다른 표기로 '시작하는' 것은 모두 대표 이름으로 집계
+        # (오토퍼스 공유플랫폼 → 오토퍼스, 심플리북(SimplyBook.me) → SimplyBook). 괄호 안 글자와 띄어쓰기는 무시하고 비교한다.
+        "competitor_merge": {"오토퍼스": [], "SimplyBook": ["심플리북"]},
+        # 스페이스업만 Perplexity를 추가로 측정한다 (2026-12-27). 트라이그라운드는 엔진 구성이 바뀌면 '전체 평균'이 달라져 추세가 끊기므로 그대로 둔다.
+        "engines": ["Claude", "ChatGPT", "Gemini", "Perplexity"],
+        # 질문당 반복 측정 횟수 (2026-12-27). 같은 질문을 여러 번 물어 AI 답변의 우연한 흔들림을 줄인다. 기본(없음)은 1회.
+        "repeats": 3,
     },
 }
 
@@ -152,10 +163,13 @@ def load_project(key: str) -> None:
     """활성 프로젝트를 전역 상태(PROMPTS/BRAND_VARIANTS/AREAS/AREA_COLORS/LINK_RULES/SYSTEM_PROMPT)로 바꾼다.
     클래스나 매개변수로 들고 다니지 않고 '보통 모듈 전역'을 그대로 쓰는 이유는, 기존 테스트가
     mock.patch.object(ac, "PROMPTS", ...) 식으로 이미 이 전역들을 직접 덮어쓰고 있어서다."""
-    global PROJECT_KEY, PROJECT_LABEL, OUTPUT_DIR, PROMPTS, BRAND_VARIANTS, AREAS, AREA_COLORS, LINK_RULES, SYSTEM_PROMPT, REFINED, COMPETITOR_EXCLUDE
+    global PROJECT_KEY, PROJECT_LABEL, OUTPUT_DIR, PROMPTS, BRAND_VARIANTS, AREAS, AREA_COLORS, LINK_RULES, SYSTEM_PROMPT, REFINED, COMPETITOR_EXCLUDE, COMPETITOR_MERGE, REPEATS, ENGINES
     cfg = PROJECTS[key]
     REFINED = cfg.get("refined", False)
     COMPETITOR_EXCLUDE = cfg.get("competitor_exclude", [])
+    COMPETITOR_MERGE = cfg.get("competitor_merge", [])
+    REPEATS = cfg.get("repeats", 1)
+    ENGINES = list(cfg.get("engines", DEFAULT_ENGINES))
     PROJECT_KEY = key
     PROJECT_LABEL = cfg["label"]
     OUTPUT_DIR = cfg["output_dir"]
@@ -267,6 +281,7 @@ CALL_SETTINGS = {
     # max_searches 2 -> 5 (2026-10-23): 9/15 이후 검색 2회 제한 구간에서 트라이그라운드 인용이 4주 연속 0~20%로 낮아 원인 분리용으로 늘림.
     # 위워크·패스트파이브처럼 이미 유명한 체인 위주로만 찾고 로컬 업체까지 못 가는 게 아닌지 확인하는 실험 — 몇 주 지켜보고 효과 없으면 되돌릴 것
     "Gemini": {"model": "gemini-2.5-flash", "max_output_tokens": 600, "thinking_budget": 0},
+    "Perplexity": {"model": "perplexity/sonar", "max_output_tokens": 600, "max_steps": 3},   # Agent API + web_search 도구. max_steps를 안 주면 기본 1이라 검색이 안 돌 수 있음
     "Claude": {"model": "claude-haiku-4-5-20251001", "max_output_tokens": 600, "max_searches": 2},   # Sonnet보다 훨씬 저렴 - 업체명/URL 추출 용도로 충분
 }
 
@@ -314,6 +329,54 @@ def gemini_sources(response) -> list:
     try:
         chunks = response.candidates[0].grounding_metadata.grounding_chunks or []
         return list(dict.fromkeys(c.web.title for c in chunks if c.web and c.web.title))
+    except Exception:
+        return []
+
+
+def call_perplexity(question: str) -> str:
+    """Perplexity Agent API (Sonar 채팅 API는 2026-09-27 지원 종료). OpenAI SDK를 base_url만 바꿔 그대로 쓴다.
+    웹검색은 tools=[{"type": "web_search"}]로 켠다 — 도구 없이 부르면 검색 없이 모델 기억으로만 답하고 출처도 없다."""
+    from openai import OpenAI
+    cfg = CALL_SETTINGS["Perplexity"]
+    client = OpenAI(api_key=API_KEYS["perplexity"], base_url="https://api.perplexity.ai/v1")
+    response = client.responses.create(
+        model=cfg["model"],
+        instructions=SYSTEM_PROMPT,
+        input=question,
+        max_output_tokens=cfg["max_output_tokens"],
+        extra_body={"max_steps": cfg["max_steps"], "tools": [{"type": "web_search"}]},
+    )
+    return append_sources(perplexity_text(response), perplexity_sources(response))
+
+
+def _as_dict(response) -> dict:
+    try:
+        return response.model_dump()
+    except Exception:
+        return response if isinstance(response, dict) else {}
+
+
+def perplexity_text(response) -> str:
+    """답변 본문. output 중 message 항목의 output_text를 이어 붙인다 (SDK의 output_text 속성이 비어 있어도 동작)."""
+    parts = []
+    for item in _as_dict(response).get("output") or []:
+        if item.get("type") == "message":
+            parts += [c.get("text", "") for c in item.get("content") or [] if c.get("type") == "output_text"]
+    text = "\n".join(p for p in parts if p).strip()
+    return text or (getattr(response, "output_text", "") or "")
+
+
+def perplexity_sources(response) -> list:
+    """검색 결과(search_results 항목)와 url_citation 주석에서 출처 도메인을 뽑는다. 형식이 달라도 조용히 빈 목록."""
+    try:
+        urls = []
+        for item in _as_dict(response).get("output") or []:
+            if item.get("type") == "search_results":
+                urls += [r.get("url") for r in item.get("results") or [] if r.get("url")]
+            elif item.get("type") == "message":
+                for c in item.get("content") or []:
+                    urls += [a.get("url") for a in c.get("annotations") or [] if a.get("url")]
+        return domains_from_urls(urls)
     except Exception:
         return []
 
@@ -376,7 +439,7 @@ def call_claude(question: str) -> str:
     return append_sources("\n".join(text_blocks), claude_sources(response))
 
 
-CALL_FN = {"ChatGPT": call_openai, "Gemini": call_gemini, "Claude": call_claude}
+CALL_FN = {"ChatGPT": call_openai, "Gemini": call_gemini, "Claude": call_claude, "Perplexity": call_perplexity}
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -386,7 +449,9 @@ CALL_FN = {"ChatGPT": call_openai, "Gemini": call_gemini, "Claude": call_claude}
 # ── 데이터 신뢰성 설정 ──
 MIN_ANSWER_CHARS = 100              # 이보다 짧은 응답은 비었거나 잘린 것으로 보고 무효 처리 (기존 데이터: 정상 응답 최소 270자 / 잘린 응답 최대 58자)
 RETRY_DELAYS = [10, 30, 60]         # 일시적 오류(429/5xx/타임아웃) 재시도 전 대기(초)
-MIN_CALL_INTERVAL = {"Gemini": 13}  # 무료 티어 분당 5회 제한(GenerateRequestsPerMinute=5) → 호출 시작 간격(초)
+# Gemini 호출 시작 간격(초). 무료 티어는 분당 5회라 13초였으나, 2026-12 유료 결제 연결 후 한도가 크게 올라 4초로 줄였다
+# (반복 측정으로 호출이 3배가 돼도 실행 시간이 과하게 늘지 않게). 결제가 풀리면 429가 나므로 그때는 13으로 되돌릴 것.
+MIN_CALL_INTERVAL = {"Gemini": 4, "Perplexity": 1.2}   # Perplexity 신규 계정은 Agent API 1 QPS
 
 
 class BillingError(Exception):
@@ -398,6 +463,8 @@ BILLING_PATTERNS = ("insufficient_quota", "credit_balance_exhausted", "no credit
 
 
 def is_billing_error(e: Exception) -> bool:
+    if getattr(e, "status_code", None) == 402:   # Perplexity: 크레딧이 떨어지면 402 Payment Required
+        return True
     text = str(e).lower()
     return any(p in text for p in BILLING_PATTERNS)
 
@@ -440,6 +507,32 @@ def call_with_retry(engine: str, question: str) -> str:
     return text
 
 
+def iter_samples(detail: dict):
+    """(질문 id, 개별 응답)을 모두 순회. 반복 측정한 질문은 반복마다 하나씩, 아니면 응답 하나."""
+    for pid, r in detail.items():
+        if r.get("repeats"):
+            for s in r["repeats"]:
+                yield pid, s
+        else:
+            yield pid, r
+
+
+def combine_repeats(attempts: list) -> dict:
+    """한 질문을 여러 번 물은 결과를 질문 하나의 기록으로 합친다.
+    대표 응답(화면·순위·경쟁사 표시용)은 유효 응답의 다수결(동수면 '언급 안 됨')에 맞는 것 중 링크 인용이 있는 것을 우선해 고른다.
+    통계(멘션률·인용률)는 대표가 아니라 repeats에 담긴 개별 응답 전부로 센다."""
+    if len(attempts) == 1:
+        return attempts[0]
+    valid = [a for a in attempts if not is_error_result(a)]
+    if valid:
+        mentioned = [a for a in valid if a["mentioned"]]
+        pool = mentioned if len(mentioned) * 2 > len(valid) else [a for a in valid if not a["mentioned"]]
+        rep = next((a for a in pool if a.get("citationType") in LINK_CITATION_TYPES), pool[0])
+    else:
+        rep = attempts[0]
+    return {**rep, "repeats": [dict(a) for a in attempts]}
+
+
 def run_engine(engine: str) -> dict:
     results = {}
     last_call = None
@@ -450,25 +543,32 @@ def run_engine(engine: str) -> dict:
             results[p["id"]] = {"mentioned": False, "rank": None, "competitors": [], "citationType": "미언급", "raw": billing_stop, "error": True, "billing": True}
             continue
         print(f"  [{engine}] {i+1}/{len(PROMPTS)}: {p['short']}...", end=" ", flush=True)
-        interval = MIN_CALL_INTERVAL.get(engine, 0)
-        if last_call is not None and interval:
-            time.sleep(max(0, interval - (time.monotonic() - last_call)))
-        last_call = time.monotonic()
-        try:
-            text = call_with_retry(engine, p["q"])
-            if len((text or "").strip()) >= MIN_ANSWER_CHARS:
-                results[p["id"]] = parse_result(text)
-                print("→", "O" if results[p["id"]]["mentioned"] else "X")
-            else:
-                print(f"→ 오류: 응답이 비었거나 잘림 ({len((text or '').strip())}자)")
-                results[p["id"]] = {"mentioned": False, "rank": None, "competitors": [], "citationType": "미언급", "raw": text or "(응답 없음)", "error": True}
-        except BillingError as e:
-            print(f"→ 💳 잔액 부족: 나머지 프롬프트는 건너뜀")
-            billing_stop = str(e)
-            results[p["id"]] = {"mentioned": False, "rank": None, "competitors": [], "citationType": "미언급", "raw": str(e), "error": True, "billing": True}
-        except Exception as e:
-            print(f"→ 에러: {e}")
-            results[p["id"]] = {"mentioned": False, "rank": None, "competitors": [], "citationType": "미언급", "raw": str(e), "error": True}
+        attempts = []
+        for k in range(REPEATS):
+            interval = MIN_CALL_INTERVAL.get(engine, 0)
+            if last_call is not None and interval:
+                time.sleep(max(0, interval - (time.monotonic() - last_call)))
+            last_call = time.monotonic()
+            try:
+                text = call_with_retry(engine, p["q"])
+                if len((text or "").strip()) >= MIN_ANSWER_CHARS:
+                    attempts.append(parse_result(text))
+                    print("O" if attempts[-1]["mentioned"] else "X", end=" ", flush=True)
+                else:
+                    print(f"오류(응답이 비었거나 잘림 {len((text or '').strip())}자)", end=" ", flush=True)
+                    attempts.append({"mentioned": False, "rank": None, "competitors": [], "citationType": "미언급", "raw": text or "(응답 없음)", "error": True})
+            except BillingError as e:
+                print(f"💳 잔액 부족: 나머지 프롬프트는 건너뜀", end=" ", flush=True)
+                billing_stop = str(e)
+                attempts.append({"mentioned": False, "rank": None, "competitors": [], "citationType": "미언급", "raw": str(e), "error": True, "billing": True})
+                break   # 잔액이 없으면 같은 질문의 남은 반복도 의미 없음
+            except Exception as e:
+                print(f"에러: {e}", end=" ", flush=True)
+                attempts.append({"mentioned": False, "rank": None, "competitors": [], "citationType": "미언급", "raw": str(e), "error": True})
+        print()
+        results[p["id"]] = combine_repeats(attempts) if REPEATS > 1 else attempts[0]
+        if billing_stop is not None:
+            results[p["id"]]["billing"] = True
     return results
 
 
@@ -476,6 +576,7 @@ BILLING_LINKS = {
     "ChatGPT": "https://platform.openai.com/settings/organization/billing",
     "Claude": "https://console.anthropic.com/settings/billing",
     "Gemini": "https://aistudio.google.com/",
+    "Perplexity": "https://console.perplexity.ai/project/billing",
 }
 
 
@@ -496,21 +597,25 @@ MIN_VALID_RATIO = 0.5
 
 
 def calc_stats(results: dict) -> dict:
-    valid = {pid: r for pid, r in results.items() if not is_error_result(r)}
-    errors = len(results) - len(valid)
-    if len(valid) < len(PROMPTS) * MIN_VALID_RATIO:
-        valid = {}
+    """멘션률·인용률 집계. 분모는 '유효한 개별 응답 수'다 — 질문당 1회 측정이면 질문 수, 반복 측정이면 질문 수 × 반복 횟수."""
+    samples = list(iter_samples(results))
+    valid = [(pid, r) for pid, r in samples if not is_error_result(r)]
+    errors = len(samples) - len(valid)
+    repeats = max((len(r["repeats"]) for r in results.values() if r.get("repeats")), default=1)
+    if len(valid) < len(PROMPTS) * repeats * MIN_VALID_RATIO:
+        valid = []
     total = len(valid)
-    mentioned = sum(1 for r in valid.values() if r["mentioned"])
-    cited = sum(1 for r in valid.values() if r.get("citationType") in LINK_CITATION_TYPES)
+    mentioned = sum(1 for _, r in valid if r["mentioned"])
+    cited = sum(1 for _, r in valid if r.get("citationType") in LINK_CITATION_TYPES)
     mention_rate = (mentioned / total * 100) if total else 0
     citation_rate = (cited / total * 100) if total else 0
 
+    area_of = {p["id"]: p["area"] for p in PROMPTS}
     area_stats = {}
     for area in AREAS:
-        aps = [p for p in PROMPTS if p["area"] == area and p["id"] in valid]
-        am = sum(1 for p in aps if valid[p["id"]]["mentioned"])
-        ac = sum(1 for p in aps if valid[p["id"]].get("citationType") in LINK_CITATION_TYPES)
+        aps = [(pid, r) for pid, r in valid if area_of.get(pid) == area]
+        am = sum(1 for _, r in aps if r["mentioned"])
+        ac = sum(1 for _, r in aps if r.get("citationType") in LINK_CITATION_TYPES)
         area_stats[area] = {
             "total": len(aps),
             "mentioned": am,
@@ -529,6 +634,8 @@ def calc_stats(results: dict) -> dict:
         "mention_rate": mention_rate,
         "citation_rate": citation_rate,
         "areas": area_stats,
+        "samples": len(samples),         # 호출한 개별 응답 전체 수 (오류 포함)
+        "valid_samples": len(samples) - errors,   # 표본 부족으로 통계에서 빠지기 전의 유효 응답 수
     }
 
 
@@ -611,7 +718,7 @@ def validate_history(history: list) -> list:
         bad = [k for k in ("mentioned", "cited", "total", "errors", "mention_rate", "citation_rate") if e.get(k) != fresh[k]]
         if bad:
             issues.append(f"{tag}: 저장된 집계({', '.join(bad)})가 응답 원문 재계산 결과와 다름")
-        flips = [pid for pid, r in detail.items() if not is_error_result(r) and r.get("mentioned") != parse_result(r["raw"])["mentioned"]]
+        flips = sorted({pid for pid, r in iter_samples(detail) if not is_error_result(r) and r.get("mentioned") != parse_result(r["raw"])["mentioned"]})
         if flips:
             issues.append(f"{tag}: {flips} 멘션 판정이 현재 브랜드 감지 규칙과 다름 (규칙을 바꿨다면 재계산 필요)")
     return issues
@@ -677,7 +784,8 @@ def generate_dashboard(history: list) -> str:
           {mixed_note}
         </div>"""
 
-    summary_cards = render_card("전체 (3개 평균)", OVERALL_COLOR, overall_month)
+    summary_cards = render_card(f"전체 ({len(ENGINES)}개 평균)", OVERALL_COLOR, overall_month)
+    extra_filter_buttons = "".join(f'\n    <button class="filter-btn" data-engine="{e}">{e}</button>' for e in ENGINES if e not in DEFAULT_ENGINES)
     for eng in ENGINES:
         summary_cards += render_card(eng, ENGINE_COLORS[eng], engine_month_stats[eng])
 
@@ -848,7 +956,7 @@ def generate_dashboard(history: list) -> str:
     <button class="filter-btn active" data-engine="전체">전체</button>
     <button class="filter-btn" data-engine="Claude">클로드</button>
     <button class="filter-btn" data-engine="ChatGPT">챗지피티</button>
-    <button class="filter-btn" data-engine="Gemini">제미나이</button>
+    <button class="filter-btn" data-engine="Gemini">제미나이</button>{extra_filter_buttons}
   </div>
   <div class="table-wrap">
     <table>
@@ -862,7 +970,7 @@ def generate_dashboard(history: list) -> str:
     <button class="filter-btn active" data-engine="전체">전체</button>
     <button class="filter-btn" data-engine="Claude">클로드</button>
     <button class="filter-btn" data-engine="Gemini">제미나이</button>
-    <button class="filter-btn" data-engine="ChatGPT">챗지피티</button>
+    <button class="filter-btn" data-engine="ChatGPT">챗지피티</button>{extra_filter_buttons}
   </div>
   <div class="table-wrap">
     <table>
@@ -929,6 +1037,9 @@ def generate_report_page(date: str, entries_for_date: list) -> str:
             else:
                 badge, bg, fg = "X", "#fee2e2", "#991b1b"
             rank_str = f' ({r["rank"]}위)' if r.get("rank") else ""
+            if r.get("repeats"):
+                reps = [x for x in r["repeats"] if not is_error_result(x)]
+                rank_str += f' · {sum(1 for x in reps if x["mentioned"])}/{len(reps)}회 언급'
             comps = ", ".join(r.get("competitors", [])[:3]) or "-"
             ac = AREA_COLORS.get(p["area"], "#64748b")
 
@@ -944,8 +1055,9 @@ def generate_report_page(date: str, entries_for_date: list) -> str:
         for area in AREAS:
             am_rate = entry.get("areas_mention", entry.get("areas", {})).get(area, 0)
             ac_rate = entry.get("areas_citation", {}).get(area, 0)
-            aps = [p for p in PROMPTS if p["area"] == area and not is_error_result(detail.get(p["id"], {}))]
-            am = sum(1 for p in aps if detail.get(p["id"], {}).get("mentioned", False))
+            area_ids = {p["id"] for p in PROMPTS if p["area"] == area}
+            aps = [s for pid, s in iter_samples(detail) if pid in area_ids and not is_error_result(s)]   # 반복 측정이면 응답 단위
+            am = sum(1 for s in aps if s.get("mentioned", False))
             area_boxes += f'''<div style="text-align:center;padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0">
               <div style="font-size:16px;font-weight:800;color:{AREA_COLORS[area]}">{am_rate:.0f}% <span style="font-size:11px;color:#94a3b8;font-weight:400">/ {ac_rate:.0f}%</span></div>
               <div style="font-size:11px;color:#64748b">{area} ({am}/{len(aps)})</div></div>'''
@@ -1250,7 +1362,7 @@ def generate_matrix_page(history: list, max_dates: int = 12) -> str:
 </html>"""
 
 
-ENGINE_NAMES = ("Claude", "ChatGPT", "Gemini")
+ENGINE_NAMES = tuple(ALL_ENGINES)
 
 
 def parse_engine_filter(argv: list):
@@ -1285,7 +1397,9 @@ def run_project(key: str, rebuild_only: bool, date: str, only_engines=None) -> d
             print("⚠ history.json에 데이터가 없습니다. 먼저 한 번은 정상 실행이 필요합니다.")
     else:
         engines_to_run = []
-        for key, engine_name in [("anthropic", "Claude"), ("openai", "ChatGPT"), ("gemini", "Gemini")]:
+        for key, engine_name in [("anthropic", "Claude"), ("openai", "ChatGPT"), ("gemini", "Gemini"), ("perplexity", "Perplexity")]:
+            if engine_name not in ENGINES:
+                continue   # 이 프로젝트가 측정하지 않는 엔진 (예: 트라이그라운드는 Perplexity 제외)
             if only_engines and engine_name not in only_engines:
                 continue   # --engine 으로 고르지 않은 엔진은 호출도, 키 경고도 없이 건너뜀 (기존 기록은 그대로 유지)
             val = API_KEYS.get(key, "")
@@ -1308,23 +1422,29 @@ def run_project(key: str, rebuild_only: bool, date: str, only_engines=None) -> d
                 print(f"  ❌ {msg}")
                 problems.append(msg)
             s = calc_stats(results)
+            if engine == "Perplexity" and REFINED and s["total"] > 0 and not any(SOURCES_MARKER in str(r.get("raw", "")) for _, r in iter_samples(results)):
+                msg = "Perplexity: 웹검색 근거가 한 건도 없음 — 검색 도구가 동작하지 않아 모델 기억으로만 답했을 수 있음 (max_steps·tools 설정 확인)"
+                print(f"  ⚠ {msg}")
+                warnings.append(msg)
             print(f"  → 멘션률: {s['mention_rate']:.1f}% ({s['mentioned']}/{s['total']}) | 인용률: {s['citation_rate']:.1f}% ({s['cited']}/{s['total']})")
             if s["total"] == 0 and billing:
                 pass   # 잔액 부족 메시지를 위에서 이미 남겼으므로 중복 알림하지 않음
             elif s["total"] == 0:
-                msg = f"{engine}: 유효 응답이 {len(results) - s['errors']}/{len(results)}개뿐이라 이번 실행이 통계에서 제외됨 (API 키/모델명/결제·한도 확인 필요)"
+                msg = f"{engine}: 유효 응답이 {s['valid_samples']}/{s['samples']}개뿐이라 이번 실행이 통계에서 제외됨 (API 키/모델명/결제·한도 확인 필요)"
                 print(f"  ⚠ {msg}")
                 problems.append(msg)
             elif s["errors"]:
-                msg = f"{engine}: 오류·잘림 {s['errors']}건 제외, {s['total']}/{len(results)}개로 집계됨"
+                msg = f"{engine}: 오류·잘림 {s['errors']}건 제외, {s['total']}/{s['samples']}개로 집계됨"
                 print(f"  ⚠ {msg}")
                 warnings.append(msg)
 
             entry = {
                 "date": date,
                 "engine": engine,
-                "settings": dict(CALL_SETTINGS[engine]),   # 이번 측정에 쓴 조건 — 나중에 조건이 바뀌면 비교할 수 있도록 함께 저장
+                # 이번 측정에 쓴 조건 — 나중에 조건이 바뀌면 비교할 수 있도록 함께 저장 (반복 측정 횟수도 조건이다)
+                "settings": {**CALL_SETTINGS[engine], **({"repeats": REPEATS} if REPEATS > 1 else {})},
                 **stats_fields(s),
+                **({"repeats": REPEATS} if REPEATS > 1 else {}),
                 "detail": results,
             }
             prev = next((e for e in reversed(history) if e["engine"] == engine and e.get("settings") and e["date"] < date), None)
@@ -1424,7 +1544,9 @@ def run_brand_probe(key: str) -> dict:
     SYSTEM_PROMPT = PROBE_SYSTEM_PROMPT
     results = []
     try:
-        for engine, api_key in [("Claude", "anthropic"), ("ChatGPT", "openai"), ("Gemini", "gemini")]:
+        for engine, api_key in [("Claude", "anthropic"), ("ChatGPT", "openai"), ("Gemini", "gemini"), ("Perplexity", "perplexity")]:
+            if engine not in ENGINES:
+                continue
             if not API_KEYS.get(api_key):
                 print(f"⚠ {engine} API 키가 없어 건너뜁니다.")
                 continue
@@ -1495,10 +1617,11 @@ DEFAULT_FLIP_RATE = 0.15   # 데이터가 부족할 때 쓰는 '같은 질문의
 
 
 def flip_rate(history: list) -> float:
-    """같은 엔진·같은 질문이 연속 두 실행 사이에 멘션 여부가 바뀐 비율. 아무 변화가 없어도 생기는 '측정 노이즈'의 크기."""
+    """같은 엔진·같은 질문이 연속 두 실행 사이에 멘션 여부가 바뀐 비율. 아무 변화가 없어도 생기는 '측정 노이즈'의 크기.
+    질문당 1회 측정한 기록만 쓴다 (반복 측정은 다수결 대표값이라 흔들림이 작게 보여 기준이 왜곡된다)."""
     flips = pairs = 0
-    for eng in ENGINES:
-        runs = sorted((e for e in history if e["engine"] == eng and e.get("total", 0) > 0), key=lambda e: e["date"])
+    for eng in sorted({e["engine"] for e in history}):
+        runs = sorted((e for e in history if e["engine"] == eng and e.get("total", 0) > 0 and e.get("repeats", 1) == 1), key=lambda e: e["date"])
         for a, b in zip(runs, runs[1:]):
             for pid, r in a.get("detail", {}).items():
                 o = b.get("detail", {}).get(pid)
@@ -1508,9 +1631,11 @@ def flip_rate(history: list) -> float:
     return flips / pairs if pairs >= 30 else DEFAULT_FLIP_RATE
 
 
-def noise_threshold(n: int, rate: float) -> int:
-    """질문 n개에서 우연만으로 생기는 '멘션 개수 순변화'의 95% 상한(개). 이보다 크게 바뀌어야 진짜 변화로 본다. 최소 2개."""
-    return max(2, math.ceil(1.96 * math.sqrt(n * rate)))
+def noise_threshold(n: float, rate: float, floor: int = 2, exact: bool = False):
+    """질문 n개에서 우연만으로 생기는 '멘션 질문 수 순변화'의 95% 상한. 이보다 크게 바뀌어야 진짜 변화로 본다.
+    기본은 올림한 정수(최소 floor개). 반복 측정은 소수 단위로 변하므로 exact=True로 올림 없이 쓴다."""
+    v = 1.96 * math.sqrt(n * rate)
+    return max(floor, v) if exact else max(floor, math.ceil(v))
 
 
 def change_verdict(history: list, engine: str, date: str):
@@ -1521,8 +1646,13 @@ def change_verdict(history: list, engine: str, date: str):
     if not cur or not prev:
         return None
     delta = cur["mention_rate"] - prev["mention_rate"]
-    limit_q = noise_threshold(cur["total"], flip_rate(history))
-    significant = abs(delta) / 100 * cur["total"] >= limit_q - 1e-9
+    r_cur, r_prev = cur.get("repeats", 1), prev.get("repeats", 1)
+    n_q = cur["total"] / r_cur   # 질문 수 (반복 측정이면 응답 수 ÷ 반복 횟수)
+    # 질문 하나의 흔들림은 반복 횟수에 반비례해 줄어든다. 두 실행(이전·이번)의 평균 효과를 반영.
+    rate = flip_rate(history) * (1 / r_prev + 1 / r_cur) / 2
+    repeated = max(r_cur, r_prev) > 1
+    limit_q = noise_threshold(n_q, rate, floor=1 if repeated else 2, exact=repeated)
+    significant = abs(delta) / 100 * n_q >= limit_q - 1e-9
     arrow = "상승" if delta > 0 else "하락"
     label = f"전주 대비 {delta:+.0f}%p · " + (f"유의미한 {arrow}" if significant else "노이즈 범위 (변화 없음으로 봄)")
     return {"delta": delta, "significant": significant, "limit_q": limit_q, "label": label}
@@ -1532,21 +1662,44 @@ def _norm_competitor(name: str) -> str:
     return re.sub(r"\s+", "", re.sub(r"[\(（].*?[\)）]", "", name)).lower()
 
 
-def competitor_share(entries: list, top: int = 5, exclude=None) -> list:
+def competitor_share(entries: list, top: int = 5, exclude=None, merge=None) -> list:
     """주어진 실행들(엔진별 기록)의 모든 유효 답변에서 경쟁 서비스가 몇 개 답변에 등장했는지. [(이름, 답변수, 전체 유효 답변수), ...]
-    exclude에 든 이름(채널 등 경쟁이 아닌 것)은 집계에서 뺀다. 지정이 없으면 현재 프로젝트의 competitor_exclude."""
-    skip = {_norm_competitor(x) for x in (COMPETITOR_EXCLUDE if exclude is None else exclude)}
+    exclude: 이 이름으로 시작하는 것(채널 등 경쟁이 아닌 것)은 집계에서 뺀다.
+    merge: 이 이름으로 시작하는 표기는 모두 이 이름 하나로 합친다 (오토퍼스 공유플랫폼 → 오토퍼스).
+    지정이 없으면 현재 프로젝트의 competitor_exclude / competitor_merge. 반복 측정한 질문은 응답마다 한 번씩 센다."""
+    skip = [k for k in (_norm_competitor(x) for x in (COMPETITOR_EXCLUDE if exclude is None else exclude)) if k]
+    rules = COMPETITOR_MERGE if merge is None else merge
+    if not isinstance(rules, dict):   # 리스트면 별칭 없이 대표 이름만
+        rules = {name: [] for name in rules}
+    merged = {}   # 정규화한 접두 → 화면에 보일 대표 이름
+    for shown, aliases in rules.items():
+        for name in [shown, *aliases]:
+            if _norm_competitor(name):
+                merged[_norm_competitor(name)] = shown
+
+    def canon(name):
+        n = _norm_competitor(name)
+        if not n or any(n.startswith(s) for s in skip):
+            return None, None
+        for m, shown in merged.items():
+            if n.startswith(m):
+                return _norm_competitor(shown), shown
+        return n, name.strip()
+
     counts, names, total = {}, {}, 0
     for e in entries:
-        for r in e.get("detail", {}).values():
+        for _, r in iter_samples(e.get("detail", {})):
             if is_error_result(r):
                 continue
             total += 1
-            for key in {_norm_competitor(c) for c in r.get("competitors", []) if _norm_competitor(c)} - skip:
-                counts[key] = counts.get(key, 0) + 1
+            found = {}
             for c in r.get("competitors", []):
-                if _norm_competitor(c) not in skip:
-                    names.setdefault(_norm_competitor(c), c.strip())
+                key, shown = canon(c)
+                if key:
+                    found.setdefault(key, shown)
+            for key, shown in found.items():
+                counts[key] = counts.get(key, 0) + 1
+                names.setdefault(key, shown)
     ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
     return [(names[k], n, total) for k, n in ranked]
 
@@ -1563,7 +1716,7 @@ def build_slack_payload(date: str, mode: str, projects: list) -> dict:
             blocks.append({"type": "divider"})
         todays = {e["engine"]: e for e in proj.get("history", []) if e["date"] == date}
         fields = []
-        for eng in ENGINES:
+        for eng in proj.get("engines") or ENGINES:
             e = todays.get(eng)
             if e is None:
                 fields.append({"type": "mrkdwn", "text": f"*{eng}*\n(이번 실행에 없음)"})
@@ -1579,7 +1732,7 @@ def build_slack_payload(date: str, mode: str, projects: list) -> dict:
                 })
         blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": f"*{proj['label']}*"}})
         blocks.append({"type": "section", "fields": fields})
-        comp = competitor_share([e for e in todays.values() if e.get("total", 0) > 0], top=3, exclude=proj.get("competitor_exclude", [])) if proj.get("refined") else []
+        comp = competitor_share([e for e in todays.values() if e.get("total", 0) > 0], top=3, exclude=proj.get("competitor_exclude", []), merge=proj.get("competitor_merge", [])) if proj.get("refined") else []
         if comp:
             line = " · ".join(f"{n} {c}건" for n, c, _ in comp)
             blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": f"경쟁 노출 TOP3 (유효 답변 {comp[0][2]}개 중): {line}"}]})
@@ -1629,7 +1782,9 @@ def print_slack_payload() -> None:
         projects.append({
             "label": p.get("label", key),
             "refined": PROJECTS.get(key, {}).get("refined", False),
+            "engines": PROJECTS.get(key, {}).get("engines", DEFAULT_ENGINES),
             "competitor_exclude": PROJECTS.get(key, {}).get("competitor_exclude", []),
+            "competitor_merge": PROJECTS.get(key, {}).get("competitor_merge", {}),
             "output_dir": out,
             "history": json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else [],
             "warnings": p.get("warnings", []),
