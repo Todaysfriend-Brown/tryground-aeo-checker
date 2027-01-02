@@ -471,8 +471,32 @@ class MultiProject(unittest.TestCase):
             os.chdir(cwd)
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_default_run_skips_disabled_spaceup(self):
+        """스페이스업은 enabled=False — 기본 실행은 트라이그라운드만 돌고 스페이스업 폴더는 건드리지 않는다."""
+        self.assertFalse(ac.PROJECTS["spaceup"].get("enabled", True))
+        seen, dirs, status, _ = self.run_main([])
+        self.assertEqual(dirs, {"aeo_results": True, "spaceup_results": False})
+        self.assertEqual(set(status["projects"]), {"tryground"})
+        self.assertTrue(all(key == "tryground" for key, _ in seen))
+        self.assertEqual(ac.active_projects(), ["tryground"])
+
+    def test_done_this_week_guard_ignores_disabled_project(self):
+        """--done-this-week는 켜진 프로젝트만 본다 — 꺼둔 스페이스업 기록이 없다고 매번 재실행되면 안 된다."""
+        import io, contextlib
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            cwd = os.getcwd(); os.chdir(d)
+            try:
+                Path("aeo_results").mkdir()
+                week = [{"engine": e, "date": ac.today_kst(), "total": 10} for e in ("Claude", "ChatGPT", "Gemini")]
+                Path("aeo_results/history.json").write_text(json.dumps(week), encoding="utf-8")
+                paths = [Path(ac.PROJECTS[k]["output_dir"]) / "history.json" for k in ac.active_projects()]
+                self.assertEqual([str(p) for p in paths], [str(Path("aeo_results/history.json"))])
+                self.assertTrue(ac.done_this_week([json.loads(p.read_text(encoding="utf-8")) for p in paths], ac.today_kst()))
+            finally:
+                os.chdir(cwd)
+
     def test_default_run_checks_both_projects_into_separate_folders(self):
-        seen, dirs, status, hist = self.run_main([])
+        seen, dirs, status, hist = self.run_main(["--project=tryground,spaceup"])
         self.assertEqual(dirs, {"aeo_results": True, "spaceup_results": True})
         self.assertEqual(set(status["projects"]), {"tryground", "spaceup"})
         # 각 프로젝트는 자기 질문만 보냈다

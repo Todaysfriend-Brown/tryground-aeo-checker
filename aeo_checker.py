@@ -138,6 +138,7 @@ PROJECTS = {
     },
     "spaceup": {
         "label": "스페이스업",
+        "enabled": False,   # 2027-01 정기 측정 중지 (기록·대시보드는 보존). 다시 켜려면 True로 — `--project=spaceup`으로 직접 돌리는 건 여전히 가능
         "output_dir": "spaceup_results",
         "prompts": SPACEUP_PROMPTS,
         "brand_variants": SPACEUP_BRAND_VARIANTS,
@@ -1568,11 +1569,16 @@ def run_brand_probe(key: str) -> dict:
     return {"path": str(path), "results": results}
 
 
+def active_projects() -> list:
+    """정기 실행 대상 — `enabled`가 False인 프로젝트는 빼고 순서대로 (기본 True)."""
+    return [k for k, cfg in PROJECTS.items() if cfg.get("enabled", True)]
+
+
 def main():
-    """기본: PROJECTS 전체를 순서대로 실행. `--project=spaceup` 또는 `--project=tryground,spaceup`으로 골라서 실행할 수 있다."""
+    """기본: 켜진(enabled) 프로젝트를 순서대로 실행. `--project=spaceup` 또는 `--project=tryground,spaceup`으로 골라서 실행할 수 있다."""
     rebuild_only = "--rebuild-only" in sys.argv
     picked = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--project=")]
-    keys = [k.strip() for k in picked[0].split(",") if k.strip()] if picked else list(PROJECTS)
+    keys = [k.strip() for k in picked[0].split(",") if k.strip()] if picked else active_projects()
     unknown = [k for k in keys if k not in PROJECTS]
     if unknown:
         print(f"❌ 알 수 없는 프로젝트: {unknown} (가능: {list(PROJECTS)})")
@@ -1802,7 +1808,7 @@ if __name__ == "__main__":
         run_brand_probe(probe[0])
         sys.exit(0)
     if "--done-this-week" in sys.argv:   # 종료 코드 0 = 이미 있음, 1 = 실행 필요
-        paths = [Path(p["output_dir"]) / "history.json" for p in PROJECTS.values()]
+        paths = [Path(PROJECTS[k]["output_dir"]) / "history.json" for k in active_projects()]
         done = done_this_week([json.loads(h.read_text(encoding="utf-8")) if h.exists() else [] for h in paths], today_kst())
         print("이번 주 결과가 이미 있어 건너뜁니다." if done else "이번 주 결과가 없어 실행합니다.")
         sys.exit(0 if done else 1)
